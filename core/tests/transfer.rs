@@ -247,6 +247,8 @@ fn text_and_cancel_and_pause() {
     pc.status("cancelled");
     phone.status("cancelled");
     assert!(!pc.inbox("gone.bin").exists() && !pc.inbox(".hisend-partial").exists());
+    std::thread::sleep(Duration::from_millis(1500));
+    assert_eq!(pc.state()["transfers"][0]["id"], t["id"], "a cancelled transfer asked again");
 }
 
 #[test]

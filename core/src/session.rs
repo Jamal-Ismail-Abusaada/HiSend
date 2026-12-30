@@ -457,10 +457,10 @@ pub fn receive_session(inner: &Inner, mut link: Link, hello: Hello) {
             reason => link.send_json(Kind::Decline, &Decline { reason: reason.into() }),
         };
     }
-    link.close();
     if let Some(key) = key {
         inner.finish_incoming(&key, result);
     }
+    link.close();
 }
 
 fn receive_inner(inner: &Inner, link: &mut Link, hello: &Hello, key_out: &mut Option<String>) -> R<()> {
@@ -540,6 +540,11 @@ fn receive_inner(inner: &Inner, link: &mut Link, hello: &Hello, key_out: &mut Op
     if let Some((key, ctl, items)) = inner.find_resumable(&link.peer, &offer.id, &manifest) {
         *key_out = Some(key.clone());
         return receive_files(inner, link, &key, &ctl, &items, &folder);
+    }
+
+    // Already refused or cancelled here. The sender may have missed that; never ask twice.
+    if inner.was_ended(&link.peer, &offer.id) {
+        return Err(End::Stop("cancelled"));
     }
 
     let (key, ctl) = match request {

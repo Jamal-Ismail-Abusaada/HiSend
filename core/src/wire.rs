@@ -248,5 +248,18 @@ impl Link {
         self.tls.send_close_notify();
         let _ = self.flush();
         let _ = self.sock.shutdown(std::net::Shutdown::Write);
+        // Closing while data is still arriving resets the connection, and the reset can destroy our
+        // last message ("cancelled") before the peer reads it. So wait briefly for the peer to leave.
+        let deadline = Instant::now() + Duration::from_secs(2);
+        let _ = self.sock.set_read_timeout(Some(Duration::from_millis(250)));
+        let mut rest = [0u8; 16 * 1024];
+        while Instant::now() < deadline {
+            match self.sock.read(&mut rest) {
+                Ok(0) => break,
+                Ok(_) => {}
+                Err(e) if matches!(e.kind(), ErrorKind::WouldBlock | ErrorKind::TimedOut | ErrorKind::Interrupted) => {}
+                Err(_) => break,
+            }
+        }
     }
 }

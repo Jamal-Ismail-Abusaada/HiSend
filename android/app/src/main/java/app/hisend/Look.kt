@@ -54,16 +54,16 @@ import java.util.Locale
 
 /** The calm palette of design/tokens.v1.json. */
 class Palette(
-    val ground: Color, val surface: Color, val sunk: Color, val ink: Color, val muted: Color, val line: Color,
+    val ground: Color, val surface: Color, val sunk: Color, val ink: Color, val muted: Color, val line: Color, val edge: Color,
     val primary: Color, val onPrimary: Color, val tint: Color, val accent: Color, val danger: Color, val dangerTint: Color,
 )
 
 private val light = Palette(
-    Color(0xFFF4F7F8), Color(0xFFFFFFFF), Color(0xFFEDF2F3), Color(0xFF182F38), Color(0xFF526970), Color(0xFFD9E3E5),
+    Color(0xFFF4F7F8), Color(0xFFFFFFFF), Color(0xFFEDF2F3), Color(0xFF182F38), Color(0xFF526970), Color(0xFFD9E3E5), Color(0xFF7D9297),
     Color(0xFF0B6B60), Color(0xFFFFFFFF), Color(0xFFE2F1EC), Color(0xFFF4BD55), Color(0xFFA62F3D), Color(0xFFFBEAED),
 )
 private val dark = Palette(
-    Color(0xFF142329), Color(0xFF1C3037), Color(0xFF233C44), Color(0xFFEDF5F5), Color(0xFFAEC3C8), Color(0xFF39535C),
+    Color(0xFF142329), Color(0xFF1C3037), Color(0xFF233C44), Color(0xFFEDF5F5), Color(0xFFAEC3C8), Color(0xFF39535C), Color(0xFF7D9DA7),
     Color(0xFF91DBBF), Color(0xFF123B30), Color(0xFF25473E), Color(0xFFF4BD55), Color(0xFFFFAAB5), Color(0xFF4E2B35),
 )
 private val LocalPalette = staticCompositionLocalOf { light }
@@ -107,10 +107,11 @@ fun BigButton(text: String, modifier: Modifier = Modifier, tone: Tone = Tone.Mai
         !enabled -> look.sunk to look.muted
         tone == Tone.Main -> look.primary to look.onPrimary
         tone == Tone.Danger -> look.dangerTint to look.danger
-        else -> look.sunk to look.ink
+        else -> look.surface to look.ink
     }
     Row(
         modifier.fillMaxWidth().heightIn(min = 60.dp).clip(RoundedCornerShape(20.dp)).background(back)
+            .then(if (enabled && tone == Tone.Quiet) Modifier.border(1.5.dp, look.edge, RoundedCornerShape(20.dp)) else Modifier)
             .clickable(enabled, role = Role.Button, onClick = onClick).padding(horizontal = 20.dp, vertical = 14.dp),
         Arrangement.Center, Alignment.CenterVertically,
     ) {
@@ -176,7 +177,7 @@ fun Field(value: String, onChange: (String) -> Unit, hint: String, modifier: Mod
     )
 
 @Composable
-fun Progress(part: Float) = Box(Modifier.fillMaxWidth().clip(CircleShape).background(look.sunk).heightIn(min = 14.dp)) {
+fun Progress(part: Float) = Box(Modifier.fillMaxWidth().clip(CircleShape).background(look.line).heightIn(min = 14.dp)) {
     Box(Modifier.fillMaxWidth(part).heightIn(min = 14.dp).widthIn(min = 14.dp).background(look.primary, CircleShape))
 }
 

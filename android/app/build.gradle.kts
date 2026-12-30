@@ -5,7 +5,7 @@ plugins {
 
 android {
     namespace = "app.hisend"
-    compileSdk = 37
+    compileSdk { version = release(37) { minorApiLevel = 1 } }
 
     defaultConfig {
         // The final app gets its own id and its owner's key, so a trial can never replace it.

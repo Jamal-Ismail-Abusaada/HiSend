@@ -320,6 +320,12 @@ impl Inner {
             .map(|t| (t.view.id.clone(), t.ctl.clone(), t.items.clone()))
     }
 
+    pub fn was_ended(&self, peer: &[u8; 32], wire_id: &str) -> bool {
+        let device = hex(peer);
+        let state = self.state.lock().unwrap();
+        state.transfers.iter().any(|t| !t.view.out && t.view.device == device && t.wire_id == wire_id && over(&t.view.status))
+    }
+
     pub fn file_saved(&self, key: &str, index: usize, saved: String) {
         self.update_quiet(key, |v| {
             v.done_files = index + 1;
