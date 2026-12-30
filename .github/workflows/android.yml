@@ -22,6 +22,7 @@ jobs:
             ~/.cargo/registry
             core/target
           key: android-core-${{ hashFiles('core/Cargo.*') }}
+          restore-keys: android-core-
       - uses: actions/cache@v4
         with:
           path: |
@@ -93,7 +94,7 @@ jobs:
           arch: x86_64
           target: google_apis
           profile: pixel_6
-          script: python scripts/e2e/android.py test/peer test/app.apk shots || (adb logcat -d | grep -E "hisend|AndroidRuntime|DEBUG" | tail -80; exit 1)
+          script: python scripts/e2e/android.py test/peer test/app.apk shots || (adb logcat -d | grep -E " E AndroidRuntime| F DEBUG|HiSend" | tail -60; exit 1)
       - uses: actions/upload-artifact@v4
         if: always()
         with: { name: android-screens, path: shots, retention-days: 7 }

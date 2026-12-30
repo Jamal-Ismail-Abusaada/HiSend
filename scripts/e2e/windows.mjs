@@ -28,11 +28,16 @@ await new Promise((r) => { ws.onopen = r; });
 let id = 0; const waiting = new Map();
 ws.onmessage = (m) => { const d = JSON.parse(m.data); if (d.id) { waiting.get(d.id)?.(d.result); waiting.delete(d.id); } };
 const cdp = (method, params = {}) => new Promise((r) => { waiting.set(++id, r); ws.send(JSON.stringify({ id, method, params })); });
-const js = async (expression) => (await cdp('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true })).result?.value;
+const js = async (expression) => {
+  const reply = await cdp('Runtime.evaluate', { expression, awaitPromise: true, returnByValue: true });
+  if (reply.exceptionDetails) throw new Error(`${expression}: ${reply.exceptionDetails.exception?.description}`);
+  return reply.result?.value;
+};
 const until = async (what, expression, seconds = 40) => { for (let i = 0; i < seconds * 4; i++) { if (await js(expression)) return; await sleep(250); } console.log(await js('document.body.innerText')); await shot('missing'); ok(what, false); };
 const shot = async (name) => writeFileSync(join(shots, `${name}.png`), Buffer.from((await cdp('Page.captureScreenshot')).data, 'base64'));
 const click = (action) => js(`document.querySelector('[data-act="${action}"]').click()`);
 
+await until('page', `typeof state === 'object' && state.version > 0 && !!document.querySelector('[data-value=settings]')`);
 await js(`document.querySelector('[data-act=go][data-value=settings]').click()`);
 await js(`document.querySelector('[data-act=lang][data-value=ar]').click()`);
 await js(`document.querySelector('[data-act=go][data-value=home]').click()`);
