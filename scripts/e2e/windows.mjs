@@ -12,10 +12,16 @@ let count = 0;
 const ok = (what, good) => { console.log(`${good ? 'PASS' : 'FAIL'} ${what}`); if (!good) process.exit(1); count++; };
 mkdirSync(shots, { recursive: true });
 
-const start = () => spawn(exe, { env: { ...process.env, WEBVIEW2_ADDITIONAL_BROWSER_ARGUMENTS: '--remote-debugging-port=9333 --lang=ar' }, stdio: 'inherit' });
+const start = () => spawn(exe, { stdio: 'inherit' });
 const app = start();
+app.on('exit', (code) => console.log(`INFO the program left with code ${code}`));
 let target;
 for (let i = 0; i < 60 && !target; i++) { await sleep(500); target = await fetch('http://127.0.0.1:9333/json').then((r) => r.json()).then((l) => l.find((x) => x.type === 'page')).catch(() => null); }
+if (!target) {
+  // The page cannot be asked, so photograph the whole screen.
+  const file = join(shots, 'desktop.png');
+  execFileSync('powershell', ['-c', `Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i=New-Object System.Drawing.Bitmap $b.Width,$b.Height; [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save('${file}'); Get-Process hisend,msedgewebview2 -ErrorAction SilentlyContinue | Format-Table Id,ProcessName,MainWindowTitle`], { stdio: 'inherit' });
+}
 ok('the window opens', target);
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((r) => { ws.onopen = r; });
