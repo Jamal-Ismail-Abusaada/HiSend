@@ -1,0 +1,26 @@
+// Pure view functions. Network access stays in the transport adapter.
+export function connectionPage({ snapshot, t, escape, icon, button, address, busy, error }) {
+  const network = snapshot?.network;
+  if (!network) return `<header class="page-heading"><h1>${t('linkPhone')}</h1><p>${t('local_control_only')}</p></header>`;
+  const invitation = network.invitation;
+  return `<header class="page-heading"><h1>${t('linkTitle')}</h1><p>${t('linkSubtitle')}</p></header>
+    ${error ? `<p class="connection-error inline-error" role="alert">${escape(error)}</p>` : ''}
+    <div class="connection-layout"><div class="connection-sections">
+    <section class="panel"><h2>${t('networkStep1')}</h2><p class="muted small-text">${t('sameWifi')}</p>
+    ${network.enabled ? `<div class="network-active">${icon('lock')}<div><strong>${t('networkEnabled')}</strong><bdi class="network-address">${escape(network.origin)}</bdi></div></div>${button(t('stopNetwork'), 'network-stop', busy ? 'disabled' : '', 'button outline')}` : `<div class="field"><label for="network-address">${t('selectNetwork')}</label><select id="network-address" name="networkAddress">${network.addresses.map(entry => `<option value="${escape(entry.address)}" ${entry.address === address ? 'selected' : ''}>${escape(entry.name)} · ${escape(entry.address)}</option>`).join('')}</select>${network.addresses.length ? '' : `<p>${t('no_private_network')}</p>`}${button(icon('wifi') + t(busy ? 'working' : 'startNetwork'), 'network-start', busy || !network.addresses.length ? 'disabled' : '', 'button primary')}</div>`}</section>
+    <section class="panel"><h2>${t('networkStep2')}</h2><p class="muted small-text">${t('certificateIntro')}</p>
+    ${network.fingerprint ? `<a class="button outline certificate-download" href="/api/network/certificate" download="HiSend-local-ca.crt">${icon('receive')}${t('downloadCertificate')}</a><details class="certificate-details"><summary>${t('certificateHow')}</summary><p>${t('certificateInstructions')}</p><p>${t('certificateTrust')}</p><p class="muted small-text">${t('certificateFingerprint')}</p><code class="fingerprint" dir="ltr">${escape(network.fingerprint)}</code><p>${t('certificateWarning')}</p></details>` : `<p class="muted small-text">${t('startForCertificate')}</p>`}</section>
+    <section class="panel"><h2>${t('networkStep3')}</h2><p class="muted small-text">${t('invitationHelp')}</p>
+    ${invitation ? `<div class="field"><label for="invitation-link">${t('invitationLink')}</label><input type="text" id="invitation-link" readonly dir="ltr" value="${escape(invitation.url)}"><small>${t('invitationLifetime')}</small>${button(icon('copy') + t('copyInvitation'), 'copy-invitation', '', 'button primary')}</div>` : ''}
+    ${button(t(invitation ? 'replaceInvitation' : 'createInvitation'), 'network-invite', !network.enabled || busy ? 'disabled' : '', 'button outline invitation-create')}</section></div>
+    <aside><section class="panel"><h2>${t('linkedDevices')}</h2>${network.devices.length ? `<ul class="linked-device-list">${network.devices.map(device => `<li><div class="section-heading"><h3><bdi>${escape(device.name)}</bdi></h3><span class="status">${t(device.approved ? device.online ? 'deviceOnline' : 'deviceInactive' : 'pendingDevice')}</span></div><p class="muted small-text">${t('joinReference')} <bdi>${device.id.slice(0, 8)}</bdi></p><div class="transfer-actions">${!device.approved ? button(t('approveDevice'), 'approve-device', `data-id="${device.id}" ${busy ? 'disabled' : ''}`, 'button primary small') : ''}${button(t(device.approved ? 'revokeDevice' : 'decline'), device.approved ? 'revoke-device' : 'reject-device', `data-id="${device.id}" ${busy ? 'disabled' : ''}`, 'button outline small')}</div></li>`).join('')}</ul>` : `<p class="muted small-text">${t('noLinkedDevices')}</p>`}</section><div class="tip connection-tip">${icon('info')}<p>${t('networkPreviewNote')}</p></div></aside></div>`;
+}
+
+export function joinPage({ t, escape, icon, button, invitation, snapshot, name, busy, error }) {
+  const pending = snapshot && !snapshot.me.approved;
+  return `<main id="main" class="join-page" tabindex="-1"><section class="panel join-panel"><img src="/logo.svg" width="54" height="54" alt="HiSend"><h1>${t(pending ? 'awaitingApproval' : 'joinTitle')}</h1><p class="muted">${t(pending ? 'approvalInstructions' : invitation ? 'joinIntro' : 'newInvitationNeeded')}</p>
+    ${pending ? `<p class="join-reference">${t('joinReference')} <bdi>${snapshot.me.id.slice(0, 8)}</bdi></p><p class="muted small-text">${t('approvalLifetime')}</p>` : invitation ? `<form id="join-form"><div class="field"><label for="join-name">${t('deviceName')}</label><input id="join-name" name="deviceName" type="text" required maxlength="80" autocomplete="off" dir="auto" value="${escape(name)}"><button type="submit" class="button primary wide" ${busy ? 'disabled' : ''}>${icon('devices')}${t(busy ? 'working' : 'requestJoin')}</button></div></form>` : ''}
+    ${error ? `<p class="inline-error" role="alert">${escape(error)}</p>` : ''}<p class="join-security">${icon('lock')}${t('encryptedCompanion')}</p>
+    ${button(t('retry'), 'refresh', '', 'button ghost')}${button(langLabel(t), 'language', '', 'button ghost')}</section></main>`;
+}
+function langLabel(t) { return t('send') === 'إرسال' ? 'English' : 'العربية'; }

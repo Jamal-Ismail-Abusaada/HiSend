@@ -1,0 +1,94 @@
+{
+  "benchmark": "disk",
+  "run": "run1",
+  "date": "2026-12-29T21:49:04.118150+00:00",
+  "unit": "MB/s",
+  "fileBytes": 536870912,
+  "caveat": "92% full consumer SSD, antivirus on, other processes active.",
+  "results": {
+    "write unbuffered+flush 64KiB": {
+      "median": 107.6,
+      "min": 86.1,
+      "max": 118.1,
+      "iqr": 16.0,
+      "n": 3,
+      "samples": [
+        86.1,
+        118.1,
+        107.6
+      ]
+    },
+    "read unbuffered 64KiB": {
+      "median": 154.5,
+      "min": 149.8,
+      "max": 191.0,
+      "iqr": 20.6,
+      "n": 3,
+      "samples": [
+        154.5,
+        191.0,
+        149.8
+      ]
+    },
+    "write unbuffered+flush 1024KiB": {
+      "median": 198.1,
+      "min": 184.7,
+      "max": 342.4,
+      "iqr": 78.9,
+      "n": 3,
+      "samples": [
+        198.1,
+        184.7,
+        342.4
+      ]
+    },
+    "read unbuffered 1024KiB": {
+      "median": 363.1,
+      "min": 359.0,
+      "max": 386.5,
+      "iqr": 13.8,
+      "n": 3,
+      "samples": [
+        359.0,
+        386.5,
+        363.1
+      ]
+    },
+    "write unbuffered+flush 4096KiB": {
+      "median": 193.3,
+      "min": 110.9,
+      "max": 367.3,
+      "iqr": 128.2,
+      "n": 3,
+      "samples": [
+        110.9,
+        367.3,
+        193.3
+      ]
+    },
+    "read unbuffered 4096KiB": {
+      "median": 447.3,
+      "min": 433.6,
+      "max": 449.7,
+      "iqr": 8.0,
+      "n": 3,
+      "samples": [
+        449.7,
+        433.6,
+        447.3
+      ]
+    },
+    "write buffered+flush 1024KiB": {
+      "median": 59.0,
+      "min": 50.9,
+      "max": 130.7,
+      "iqr": 39.9,
+      "n": 3,
+      "samples": [
+        59.0,
+        50.9,
+        130.7
+      ]
+    }
+  }
+}

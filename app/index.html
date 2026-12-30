@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#F4F7F8">
+  <meta name="description" content="HiSend — مشاركة الملفات بخطوات بسيطة. نسخة تطوير محلية.">
+  <title>HiSend | هاي سيند</title>
+  <link rel="icon" type="image/svg+xml" href="/logo.svg">
+  <link rel="stylesheet" href="/tokens.css">
+  <link rel="stylesheet" href="/styles.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">انتقل إلى المحتوى</a>
+  <div id="app"><main class="loading" aria-busy="true">HiSend · جارٍ الاتصال…</main></div>
+  <div id="announcer" class="sr-only" role="status" aria-live="polite"></div>
+  <div id="toast" role="status" aria-live="polite" hidden></div>
+  <dialog id="text-dialog" aria-labelledby="text-title"></dialog>
+  <dialog id="cancel-dialog" aria-labelledby="cancel-title"></dialog>
+  <input id="file-picker" type="file" multiple hidden>
+  <input id="folder-picker" type="file" webkitdirectory multiple hidden>
+</body>
+</html>

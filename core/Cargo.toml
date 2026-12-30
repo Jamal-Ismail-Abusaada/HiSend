@@ -1,0 +1,35 @@
+[package]
+name = "hisend-core"
+version = "0.3.0"
+edition = "2021"
+rust-version = "1.85"
+publish = false
+description = "HiSend transfer engine: discovery, encrypted sessions, pairing, resume and safe storage."
+
+[lib]
+crate-type = ["rlib", "cdylib"]
+
+[dependencies]
+blake3 = { version = "1.8", default-features = false, features = ["std"] }
+if-addrs = "0.16"
+rcgen = { version = "0.14", default-features = false, features = ["crypto", "ring"] }
+ring = "0.17"
+rustls = { version = "0.23.49", default-features = false, features = ["std", "ring"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+socket2 = "0.6"
+
+[target.'cfg(target_os = "android")'.dependencies]
+# 0.22 redesigned its API; stay on the widely used 0.21 line for this small bridge.
+jni = { version = "0.21", default-features = false }
+
+[profile.release]
+opt-level = "s"
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = true
+
+# Hashing and ciphers are unusably slow without optimisation, even in tests.
+[profile.dev.package."*"]
+opt-level = 3

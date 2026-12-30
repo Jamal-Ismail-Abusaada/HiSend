@@ -1,0 +1,798 @@
+{
+  "benchmark": "loopback",
+  "run": "run3",
+  "date": "2026-12-29T22:18:47.085Z",
+  "env": {
+    "cpu": "Intel(R) Core(TM) i5-6300U CPU @ 2.40GHz",
+    "logicalCpus": 4,
+    "ramGB": 8.5,
+    "freeRamGB": 2,
+    "os": "Windows_NT 10.0.19045",
+    "node": "v24.20.0",
+    "openssl": "3.5.7",
+    "backgroundCpuPctBefore": 99.6,
+    "backgroundCpuPctAfter": 94.6
+  },
+  "caveat": "Loopback / single machine, Node + OpenSSL. Relative indicators only: not Wi-Fi, not Rust.",
+  "unit": "MB/s",
+  "bytesPerRun": 268435456,
+  "defaultWriteBytes": 262144,
+  "results": {
+    "tcp 1 conn": {
+      "config": {
+        "tls": false,
+        "conns": 1,
+        "buf": 262144
+      },
+      "throughputMBps": {
+        "median": 243.7,
+        "min": 190.86,
+        "max": 510.26,
+        "iqr": 159.7,
+        "n": 3,
+        "samples": [
+          190.86,
+          243.7,
+          510.26
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 0.82,
+        "min": 0.7,
+        "max": 1.34,
+        "iqr": 0.32,
+        "n": 3,
+        "samples": [
+          0.82,
+          1.34,
+          0.7
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 2.15,
+        "min": 2.1,
+        "max": 2.56,
+        "iqr": 0.23,
+        "n": 3,
+        "samples": [
+          2.56,
+          2.1,
+          2.15
+        ]
+      }
+    },
+    "tcp 2 conn": {
+      "config": {
+        "tls": false,
+        "conns": 2,
+        "buf": 262144
+      },
+      "throughputMBps": {
+        "median": 338.41,
+        "min": 224.41,
+        "max": 659.82,
+        "iqr": 217.7,
+        "n": 3,
+        "samples": [
+          224.41,
+          338.41,
+          659.82
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 0.76,
+        "min": 0.76,
+        "max": 1.05,
+        "iqr": 0.15,
+        "n": 3,
+        "samples": [
+          0.76,
+          0.76,
+          1.05
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 2.91,
+        "min": 2.73,
+        "max": 2.91,
+        "iqr": 0.09,
+        "n": 3,
+        "samples": [
+          2.91,
+          2.73,
+          2.91
+        ]
+      }
+    },
+    "tcp 4 conn": {
+      "config": {
+        "tls": false,
+        "conns": 4,
+        "buf": 262144
+      },
+      "throughputMBps": {
+        "median": 393.33,
+        "min": 354.77,
+        "max": 743.65,
+        "iqr": 194.44,
+        "n": 3,
+        "samples": [
+          354.77,
+          393.33,
+          743.65
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 0.7,
+        "min": 0.58,
+        "max": 0.93,
+        "iqr": 0.18,
+        "n": 3,
+        "samples": [
+          0.93,
+          0.7,
+          0.58
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 2.97,
+        "min": 2.74,
+        "max": 3.78,
+        "iqr": 0.52,
+        "n": 3,
+        "samples": [
+          3.78,
+          2.74,
+          2.97
+        ]
+      }
+    },
+    "tls13 aes128 1 conn": {
+      "config": {
+        "tls": true,
+        "conns": 1,
+        "buf": 262144
+      },
+      "throughputMBps": {
+        "median": 100.64,
+        "min": 82.09,
+        "max": 326.61,
+        "iqr": 122.26,
+        "n": 3,
+        "samples": [
+          82.09,
+          100.64,
+          326.61
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 1.11,
+        "min": 1.1,
+        "max": 1.57,
+        "iqr": 0.23,
+        "n": 3,
+        "samples": [
+          1.11,
+          1.57,
+          1.1
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 4.43,
+        "min": 3.43,
+        "max": 4.83,
+        "iqr": 0.7,
+        "n": 3,
+        "samples": [
+          4.43,
+          4.83,
+          3.43
+        ]
+      }
+    },
+    "tls13 aes128 2 conn": {
+      "config": {
+        "tls": true,
+        "conns": 2,
+        "buf": 262144
+      },
+      "throughputMBps": {
+        "median": 217.45,
+        "min": 190.65,
+        "max": 449.07,
+        "iqr": 129.21,
+        "n": 3,
+        "samples": [
+          190.65,
+          217.45,
+          449.07
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 1.34,
+        "min": 1.17,
+        "max": 1.86,
+        "iqr": 0.35,
+        "n": 3,
+        "samples": [
+          1.34,
+          1.86,
+          1.17
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 4.43,
+        "min": 4.19,
+        "max": 6.05,
+        "iqr": 0.93,
+        "n": 3,
+        "samples": [
+          6.05,
+          4.43,
+          4.19
+        ]
+      }
+    },
+    "tls13 aes128 4 conn": {
+      "config": {
+        "tls": true,
+        "conns": 4,
+        "buf": 262144
+      },
+      "throughputMBps": {
+        "median": 244.14,
+        "min": 186.68,
+        "max": 382.99,
+        "iqr": 98.15,
+        "n": 3,
+        "samples": [
+          244.14,
+          186.68,
+          382.99
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 1.63,
+        "min": 1.11,
+        "max": 1.92,
+        "iqr": 0.41,
+        "n": 3,
+        "samples": [
+          1.63,
+          1.11,
+          1.92
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 5.07,
+        "min": 5.06,
+        "max": 5.53,
+        "iqr": 0.23,
+        "n": 3,
+        "samples": [
+          5.07,
+          5.06,
+          5.53
+        ]
+      }
+    },
+    "tls13 aes256 1 conn": {
+      "config": {
+        "tls": true,
+        "conns": 1,
+        "buf": 262144,
+        "cipher": "TLS_AES_256_GCM_SHA384"
+      },
+      "throughputMBps": {
+        "median": 88.87,
+        "min": 75.05,
+        "max": 221.25,
+        "iqr": 73.1,
+        "n": 3,
+        "samples": [
+          88.87,
+          75.05,
+          221.25
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 2.04,
+        "min": 1.17,
+        "max": 2.33,
+        "iqr": 0.58,
+        "n": 3,
+        "samples": [
+          2.04,
+          2.33,
+          1.17
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 4.42,
+        "min": 4.31,
+        "max": 5.13,
+        "iqr": 0.41,
+        "n": 3,
+        "samples": [
+          4.42,
+          5.13,
+          4.31
+        ]
+      }
+    },
+    "tls13 chacha20 1 conn": {
+      "config": {
+        "tls": true,
+        "conns": 1,
+        "buf": 262144,
+        "cipher": "TLS_CHACHA20_POLY1305_SHA256"
+      },
+      "throughputMBps": {
+        "median": 123.5,
+        "min": 68.94,
+        "max": 175.11,
+        "iqr": 53.08,
+        "n": 3,
+        "samples": [
+          68.94,
+          123.5,
+          175.11
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 1.81,
+        "min": 1.58,
+        "max": 2.04,
+        "iqr": 0.23,
+        "n": 3,
+        "samples": [
+          1.58,
+          1.81,
+          2.04
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 5.3,
+        "min": 4.94,
+        "max": 5.47,
+        "iqr": 0.26,
+        "n": 3,
+        "samples": [
+          5.47,
+          5.3,
+          4.94
+        ]
+      }
+    },
+    "tcp 1 conn write=4KiB": {
+      "config": {
+        "tls": false,
+        "conns": 1,
+        "buf": 4096
+      },
+      "throughputMBps": {
+        "median": 31.95,
+        "min": 21.39,
+        "max": 56,
+        "iqr": 17.31,
+        "n": 3,
+        "samples": [
+          21.39,
+          56,
+          31.95
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 14.84,
+        "min": 13.1,
+        "max": 15.95,
+        "iqr": 1.42,
+        "n": 3,
+        "samples": [
+          15.95,
+          13.1,
+          14.84
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 11.35,
+        "min": 10.59,
+        "max": 12.63,
+        "iqr": 1.02,
+        "n": 3,
+        "samples": [
+          12.63,
+          10.59,
+          11.35
+        ]
+      }
+    },
+    "tls13 aes128 1 conn write=4KiB": {
+      "config": {
+        "tls": true,
+        "conns": 1,
+        "buf": 4096
+      },
+      "throughputMBps": {
+        "median": 25.01,
+        "min": 20.82,
+        "max": 83.34,
+        "iqr": 31.26,
+        "n": 3,
+        "samples": [
+          20.82,
+          83.34,
+          25.01
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 15.13,
+        "min": 11.93,
+        "max": 15.14,
+        "iqr": 1.6,
+        "n": 3,
+        "samples": [
+          15.14,
+          11.93,
+          15.13
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 10.94,
+        "min": 8.5,
+        "max": 13.5,
+        "iqr": 2.5,
+        "n": 3,
+        "samples": [
+          10.94,
+          8.5,
+          13.5
+        ]
+      }
+    },
+    "tcp 1 conn write=16KiB": {
+      "config": {
+        "tls": false,
+        "conns": 1,
+        "buf": 16384
+      },
+      "throughputMBps": {
+        "median": 79.67,
+        "min": 64.02,
+        "max": 180.58,
+        "iqr": 58.28,
+        "n": 3,
+        "samples": [
+          79.67,
+          180.58,
+          64.02
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 5.06,
+        "min": 3.78,
+        "max": 6.58,
+        "iqr": 1.4,
+        "n": 3,
+        "samples": [
+          3.78,
+          5.06,
+          6.58
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 4.08,
+        "min": 3.96,
+        "max": 5.07,
+        "iqr": 0.55,
+        "n": 3,
+        "samples": [
+          3.96,
+          4.08,
+          5.07
+        ]
+      }
+    },
+    "tls13 aes128 1 conn write=16KiB": {
+      "config": {
+        "tls": true,
+        "conns": 1,
+        "buf": 16384
+      },
+      "throughputMBps": {
+        "median": 93.47,
+        "min": 38.22,
+        "max": 136.15,
+        "iqr": 48.96,
+        "n": 3,
+        "samples": [
+          38.22,
+          136.15,
+          93.47
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 8.03,
+        "min": 7.39,
+        "max": 8.09,
+        "iqr": 0.35,
+        "n": 3,
+        "samples": [
+          8.09,
+          7.39,
+          8.03
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 6.63,
+        "min": 5.82,
+        "max": 7.57,
+        "iqr": 0.88,
+        "n": 3,
+        "samples": [
+          7.57,
+          5.82,
+          6.63
+        ]
+      }
+    },
+    "tcp 1 conn write=64KiB": {
+      "config": {
+        "tls": false,
+        "conns": 1,
+        "buf": 65536
+      },
+      "throughputMBps": {
+        "median": 366.41,
+        "min": 132.84,
+        "max": 545.82,
+        "iqr": 206.49,
+        "n": 3,
+        "samples": [
+          132.84,
+          545.82,
+          366.41
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 2.09,
+        "min": 0.7,
+        "max": 2.15,
+        "iqr": 0.73,
+        "n": 3,
+        "samples": [
+          2.15,
+          0.7,
+          2.09
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 2.1,
+        "min": 1.92,
+        "max": 2.21,
+        "iqr": 0.14,
+        "n": 3,
+        "samples": [
+          2.1,
+          1.92,
+          2.21
+        ]
+      }
+    },
+    "tls13 aes128 1 conn write=64KiB": {
+      "config": {
+        "tls": true,
+        "conns": 1,
+        "buf": 65536
+      },
+      "throughputMBps": {
+        "median": 172.35,
+        "min": 75.33,
+        "max": 182.23,
+        "iqr": 53.45,
+        "n": 3,
+        "samples": [
+          75.33,
+          182.23,
+          172.35
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 2.73,
+        "min": 1.51,
+        "max": 2.74,
+        "iqr": 0.61,
+        "n": 3,
+        "samples": [
+          2.74,
+          2.73,
+          1.51
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 4.71,
+        "min": 4.54,
+        "max": 4.89,
+        "iqr": 0.18,
+        "n": 3,
+        "samples": [
+          4.89,
+          4.54,
+          4.71
+        ]
+      }
+    },
+    "tcp 1 conn write=1024KiB": {
+      "config": {
+        "tls": false,
+        "conns": 1,
+        "buf": 1048576
+      },
+      "throughputMBps": {
+        "median": 216.59,
+        "min": 211.88,
+        "max": 266.05,
+        "iqr": 27.08,
+        "n": 3,
+        "samples": [
+          216.59,
+          266.05,
+          211.88
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 0.58,
+        "min": 0.53,
+        "max": 0.64,
+        "iqr": 0.06,
+        "n": 3,
+        "samples": [
+          0.58,
+          0.53,
+          0.64
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 2.62,
+        "min": 2.5,
+        "max": 2.67,
+        "iqr": 0.09,
+        "n": 3,
+        "samples": [
+          2.67,
+          2.62,
+          2.5
+        ]
+      }
+    },
+    "tls13 aes128 1 conn write=1024KiB": {
+      "config": {
+        "tls": true,
+        "conns": 1,
+        "buf": 1048576
+      },
+      "throughputMBps": {
+        "median": 152.77,
+        "min": 79.31,
+        "max": 155.84,
+        "iqr": 38.26,
+        "n": 3,
+        "samples": [
+          79.31,
+          152.77,
+          155.84
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 1.28,
+        "min": 1.05,
+        "max": 1.51,
+        "iqr": 0.23,
+        "n": 3,
+        "samples": [
+          1.51,
+          1.05,
+          1.28
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 4.49,
+        "min": 4.37,
+        "max": 5.12,
+        "iqr": 0.38,
+        "n": 3,
+        "samples": [
+          4.37,
+          5.12,
+          4.49
+        ]
+      }
+    },
+    "tcp 1 conn write=4096KiB": {
+      "config": {
+        "tls": false,
+        "conns": 1,
+        "buf": 4194304
+      },
+      "throughputMBps": {
+        "median": 250.22,
+        "min": 149.97,
+        "max": 330.52,
+        "iqr": 90.27,
+        "n": 3,
+        "samples": [
+          149.97,
+          250.22,
+          330.52
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 0.4,
+        "min": 0.35,
+        "max": 0.52,
+        "iqr": 0.09,
+        "n": 3,
+        "samples": [
+          0.4,
+          0.35,
+          0.52
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 2.44,
+        "min": 2.33,
+        "max": 2.74,
+        "iqr": 0.2,
+        "n": 3,
+        "samples": [
+          2.74,
+          2.44,
+          2.33
+        ]
+      }
+    },
+    "tls13 aes128 1 conn write=4096KiB": {
+      "config": {
+        "tls": true,
+        "conns": 1,
+        "buf": 4194304
+      },
+      "throughputMBps": {
+        "median": 162.63,
+        "min": 92.75,
+        "max": 205.19,
+        "iqr": 56.22,
+        "n": 3,
+        "samples": [
+          92.75,
+          205.19,
+          162.63
+        ]
+      },
+      "senderCpuSecPerGB": {
+        "median": 1.23,
+        "min": 1.11,
+        "max": 1.46,
+        "iqr": 0.18,
+        "n": 3,
+        "samples": [
+          1.23,
+          1.11,
+          1.46
+        ]
+      },
+      "receiverCpuSecPerGB": {
+        "median": 4.54,
+        "min": 2.74,
+        "max": 4.72,
+        "iqr": 0.99,
+        "n": 3,
+        "samples": [
+          4.72,
+          4.54,
+          2.74
+        ]
+      }
+    }
+  }
+}

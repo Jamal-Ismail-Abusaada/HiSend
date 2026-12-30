@@ -1,0 +1,277 @@
+{
+  "benchmark": "stream-file",
+  "run": "run4",
+  "date": "2026-12-29T22:37:05.107Z",
+  "env": {
+    "cpu": "Intel(R) Core(TM) i5-6300U CPU @ 2.40GHz",
+    "logicalCpus": 4,
+    "ramGB": 8.5,
+    "freeRamGB": 2,
+    "os": "Windows_NT 10.0.19045",
+    "node": "v24.20.0",
+    "openssl": "3.5.7",
+    "backgroundCpuPctBefore": 100,
+    "backgroundCpuPctAfter": 100
+  },
+  "caveat": "Loopback / single machine, Node + OpenSSL. Relative indicators only: not Wi-Fi, not Rust.",
+  "unit": "MB/s; RSS in MiB (includes the ~40 MiB Node runtime)",
+  "chunkBytes": 1048576,
+  "results": {
+    "100 MiB direct": {
+      "allHashesMatch": true,
+      "receiverWriteCalls": 6400,
+      "throughputMBps": {
+        "median": 40.73,
+        "min": 38.84,
+        "max": 42.1,
+        "iqr": 1.63,
+        "n": 3,
+        "samples": [
+          42.1,
+          38.84,
+          40.73
+        ]
+      },
+      "senderPeakRssMiB": {
+        "median": 55.5,
+        "min": 55.33,
+        "max": 55.55,
+        "iqr": 0.11,
+        "n": 3,
+        "samples": [
+          55.33,
+          55.55,
+          55.5
+        ]
+      },
+      "receiverPeakRssMiB": {
+        "median": 72.86,
+        "min": 72.68,
+        "max": 73.2,
+        "iqr": 0.26,
+        "n": 3,
+        "samples": [
+          72.86,
+          73.2,
+          72.68
+        ]
+      },
+      "senderBaseRssMiB": {
+        "median": 50.51,
+        "min": 50.38,
+        "max": 50.54,
+        "iqr": 0.08,
+        "n": 3,
+        "samples": [
+          50.38,
+          50.54,
+          50.51
+        ]
+      },
+      "receiverBaseRssMiB": {
+        "median": 50.63,
+        "min": 50.57,
+        "max": 51.47,
+        "iqr": 0.45,
+        "n": 3,
+        "samples": [
+          51.47,
+          50.63,
+          50.57
+        ]
+      }
+    },
+    "900 MiB coalesced": {
+      "allHashesMatch": true,
+      "receiverWriteCalls": 900,
+      "throughputMBps": {
+        "median": 67.3,
+        "min": 65.84,
+        "max": 68.98,
+        "iqr": 1.57,
+        "n": 3,
+        "samples": [
+          65.84,
+          67.3,
+          68.98
+        ]
+      },
+      "senderPeakRssMiB": {
+        "median": 56.51,
+        "min": 56.41,
+        "max": 56.72,
+        "iqr": 0.16,
+        "n": 3,
+        "samples": [
+          56.41,
+          56.72,
+          56.51
+        ]
+      },
+      "receiverPeakRssMiB": {
+        "median": 77.5,
+        "min": 76.63,
+        "max": 77.94,
+        "iqr": 0.65,
+        "n": 3,
+        "samples": [
+          76.63,
+          77.94,
+          77.5
+        ]
+      },
+      "senderBaseRssMiB": {
+        "median": 50.58,
+        "min": 50.45,
+        "max": 51.46,
+        "iqr": 0.51,
+        "n": 3,
+        "samples": [
+          50.45,
+          51.46,
+          50.58
+        ]
+      },
+      "receiverBaseRssMiB": {
+        "median": 50.57,
+        "min": 50.44,
+        "max": 51.35,
+        "iqr": 0.46,
+        "n": 3,
+        "samples": [
+          50.44,
+          51.35,
+          50.57
+        ]
+      }
+    },
+    "900 MiB direct": {
+      "allHashesMatch": true,
+      "receiverWriteCalls": 57600,
+      "throughputMBps": {
+        "median": 63.61,
+        "min": 55.5,
+        "max": 64.73,
+        "iqr": 4.62,
+        "n": 3,
+        "samples": [
+          63.61,
+          64.73,
+          55.5
+        ]
+      },
+      "senderPeakRssMiB": {
+        "median": 56.64,
+        "min": 56.52,
+        "max": 56.65,
+        "iqr": 0.07,
+        "n": 3,
+        "samples": [
+          56.52,
+          56.65,
+          56.64
+        ]
+      },
+      "receiverPeakRssMiB": {
+        "median": 75.23,
+        "min": 74.77,
+        "max": 75.24,
+        "iqr": 0.23,
+        "n": 3,
+        "samples": [
+          74.77,
+          75.23,
+          75.24
+        ]
+      },
+      "senderBaseRssMiB": {
+        "median": 50.55,
+        "min": 50.38,
+        "max": 50.71,
+        "iqr": 0.17,
+        "n": 3,
+        "samples": [
+          50.38,
+          50.55,
+          50.71
+        ]
+      },
+      "receiverBaseRssMiB": {
+        "median": 50.57,
+        "min": 50.4,
+        "max": 50.6,
+        "iqr": 0.1,
+        "n": 3,
+        "samples": [
+          50.4,
+          50.57,
+          50.6
+        ]
+      }
+    },
+    "900 MiB discard": {
+      "allHashesMatch": true,
+      "receiverWriteCalls": 0,
+      "throughputMBps": {
+        "median": 74.97,
+        "min": 67.39,
+        "max": 78.19,
+        "iqr": 5.4,
+        "n": 3,
+        "samples": [
+          67.39,
+          74.97,
+          78.19
+        ]
+      },
+      "senderPeakRssMiB": {
+        "median": 56.75,
+        "min": 55.94,
+        "max": 56.92,
+        "iqr": 0.49,
+        "n": 3,
+        "samples": [
+          55.94,
+          56.75,
+          56.92
+        ]
+      },
+      "receiverPeakRssMiB": {
+        "median": 76.61,
+        "min": 75.91,
+        "max": 77.06,
+        "iqr": 0.57,
+        "n": 3,
+        "samples": [
+          75.91,
+          77.06,
+          76.61
+        ]
+      },
+      "senderBaseRssMiB": {
+        "median": 50.53,
+        "min": 50.45,
+        "max": 50.83,
+        "iqr": 0.19,
+        "n": 3,
+        "samples": [
+          50.45,
+          50.53,
+          50.83
+        ]
+      },
+      "receiverBaseRssMiB": {
+        "median": 50.62,
+        "min": 50.39,
+        "max": 50.62,
+        "iqr": 0.12,
+        "n": 3,
+        "samples": [
+          50.39,
+          50.62,
+          50.62
+        ]
+      }
+    }
+  }
+}

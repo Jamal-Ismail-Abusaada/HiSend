@@ -1,0 +1,292 @@
+{
+  "benchmark": "small-files",
+  "run": "run1",
+  "date": "2026-12-29T22:02:15.491Z",
+  "env": {
+    "cpu": "Intel(R) Core(TM) i5-6300U CPU @ 2.40GHz",
+    "logicalCpus": 4,
+    "ramGB": 8.5,
+    "freeRamGB": 1.5,
+    "os": "Windows_NT 10.0.19045",
+    "node": "v24.20.0",
+    "openssl": "3.5.7",
+    "backgroundCpuPctBefore": 93.8,
+    "backgroundCpuPctAfter": 99.6
+  },
+  "caveat": "Loopback / single machine, Node + OpenSSL. Relative indicators only: not Wi-Fi, not Rust.",
+  "files": 1000,
+  "fileBytes": 8192,
+  "note": "Client and server share one Node process/thread. rtt+5ms delays each ack; TCP/TLS handshake round trips are not delayed, so newconn is flattered.",
+  "results": {
+    "newconn | discard | rtt+0ms": {
+      "filesPerSec": {
+        "median": 47.75,
+        "min": 19.4,
+        "max": 106.49,
+        "iqr": 29.13,
+        "n": 5,
+        "samples": [
+          47.75,
+          56.68,
+          19.4,
+          27.55,
+          106.49
+        ]
+      },
+      "seconds": {
+        "median": 20.94,
+        "min": 9.39,
+        "max": 51.55,
+        "iqr": 18.65,
+        "n": 5,
+        "samples": [
+          20.94,
+          17.64,
+          51.55,
+          36.29,
+          9.39
+        ]
+      }
+    },
+    "perfile | discard | rtt+0ms": {
+      "filesPerSec": {
+        "median": 106.09,
+        "min": 56.83,
+        "max": 316.85,
+        "iqr": 135.48,
+        "n": 5,
+        "samples": [
+          106.09,
+          229.86,
+          94.38,
+          56.83,
+          316.85
+        ]
+      },
+      "seconds": {
+        "median": 9.43,
+        "min": 3.16,
+        "max": 17.6,
+        "iqr": 6.25,
+        "n": 5,
+        "samples": [
+          9.43,
+          4.35,
+          10.6,
+          17.6,
+          3.16
+        ]
+      }
+    },
+    "batch | discard | rtt+0ms": {
+      "filesPerSec": {
+        "median": 112.8,
+        "min": 70.11,
+        "max": 368.56,
+        "iqr": 81.41,
+        "n": 5,
+        "samples": [
+          112.8,
+          177.32,
+          70.11,
+          95.92,
+          368.56
+        ]
+      },
+      "seconds": {
+        "median": 8.87,
+        "min": 2.71,
+        "max": 14.26,
+        "iqr": 4.79,
+        "n": 5,
+        "samples": [
+          8.87,
+          5.64,
+          14.26,
+          10.43,
+          2.71
+        ]
+      }
+    },
+    "newconn | write files | rtt+0ms": {
+      "filesPerSec": {
+        "median": 36.33,
+        "min": 25.02,
+        "max": 95.66,
+        "iqr": 60.76,
+        "n": 5,
+        "samples": [
+          29.9,
+          95.66,
+          25.02,
+          36.33,
+          90.65
+        ]
+      },
+      "seconds": {
+        "median": 27.52,
+        "min": 10.45,
+        "max": 39.98,
+        "iqr": 22.42,
+        "n": 5,
+        "samples": [
+          33.45,
+          10.45,
+          39.98,
+          27.52,
+          11.03
+        ]
+      }
+    },
+    "perfile | write files | rtt+0ms": {
+      "filesPerSec": {
+        "median": 110.88,
+        "min": 86.07,
+        "max": 174.23,
+        "iqr": 58.06,
+        "n": 5,
+        "samples": [
+          86.07,
+          174.23,
+          107.87,
+          110.88,
+          165.93
+        ]
+      },
+      "seconds": {
+        "median": 9.02,
+        "min": 5.74,
+        "max": 11.62,
+        "iqr": 3.24,
+        "n": 5,
+        "samples": [
+          11.62,
+          5.74,
+          9.27,
+          9.02,
+          6.03
+        ]
+      }
+    },
+    "batch | write files | rtt+0ms": {
+      "filesPerSec": {
+        "median": 161.76,
+        "min": 53.7,
+        "max": 241.31,
+        "iqr": 59.36,
+        "n": 5,
+        "samples": [
+          161.76,
+          241.31,
+          53.7,
+          174.04,
+          114.67
+        ]
+      },
+      "seconds": {
+        "median": 6.18,
+        "min": 4.14,
+        "max": 18.62,
+        "iqr": 2.97,
+        "n": 5,
+        "samples": [
+          6.18,
+          4.14,
+          18.62,
+          5.75,
+          8.72
+        ]
+      }
+    },
+    "newconn | discard | rtt+5ms": {
+      "filesPerSec": {
+        "median": 46.63,
+        "min": 22.04,
+        "max": 63.2,
+        "iqr": 11.31,
+        "n": 5,
+        "samples": [
+          46.63,
+          45.4,
+          22.04,
+          56.71,
+          63.2
+        ]
+      },
+      "seconds": {
+        "median": 21.45,
+        "min": 15.82,
+        "max": 45.38,
+        "iqr": 4.39,
+        "n": 5,
+        "samples": [
+          21.45,
+          22.03,
+          45.38,
+          17.64,
+          15.82
+        ]
+      }
+    },
+    "perfile | discard | rtt+5ms": {
+      "filesPerSec": {
+        "median": 96.86,
+        "min": 32.32,
+        "max": 129.86,
+        "iqr": 26.78,
+        "n": 5,
+        "samples": [
+          89.6,
+          96.86,
+          32.32,
+          116.38,
+          129.86
+        ]
+      },
+      "seconds": {
+        "median": 10.32,
+        "min": 7.7,
+        "max": 30.94,
+        "iqr": 2.57,
+        "n": 5,
+        "samples": [
+          11.16,
+          10.32,
+          30.94,
+          8.59,
+          7.7
+        ]
+      }
+    },
+    "batch | discard | rtt+5ms": {
+      "filesPerSec": {
+        "median": 303.37,
+        "min": 35.94,
+        "max": 530.69,
+        "iqr": 368.44,
+        "n": 5,
+        "samples": [
+          517.99,
+          149.56,
+          35.94,
+          530.69,
+          303.37
+        ]
+      },
+      "seconds": {
+        "median": 3.3,
+        "min": 1.88,
+        "max": 27.82,
+        "iqr": 4.76,
+        "n": 5,
+        "samples": [
+          1.93,
+          6.69,
+          27.82,
+          1.88,
+          3.3
+        ]
+      }
+    }
+  }
+}

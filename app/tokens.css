@@ -1,0 +1,37 @@
+/* Generated from design/tokens.v1.json. */
+:root[data-theme="light"] {
+  --ground: #F4F7F8;
+  --surface: #FFFFFF;
+  --sunk: #EDF2F3;
+  --ink: #182F38;
+  --muted: #526970;
+  --line: #D9E3E5;
+  --edge: #7D9297;
+  --primary: #0B6B60;
+  --primaryHover: #07574E;
+  --onPrimary: #FFFFFF;
+  --tint: #E2F1EC;
+  --accent: #F4BD55;
+  --danger: #A62F3D;
+  --dangerTint: #FBEAED;
+  --focus: #1469AD;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  --ground: #142329;
+  --surface: #1C3037;
+  --sunk: #233C44;
+  --ink: #EDF5F5;
+  --muted: #AEC3C8;
+  --line: #39535C;
+  --edge: #7D9DA7;
+  --primary: #91DBBF;
+  --primaryHover: #AFE9D3;
+  --onPrimary: #123B30;
+  --tint: #25473E;
+  --accent: #F4BD55;
+  --danger: #FFAAB5;
+  --dangerTint: #4E2B35;
+  --focus: #8DC9FF;
+  color-scheme: dark;
+}
