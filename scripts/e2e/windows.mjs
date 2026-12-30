@@ -69,7 +69,7 @@ await js(`load('dropped', { paths: [${JSON.stringify(resolve('e2e/out/big.bin'))
 await until('devices', `document.querySelector('[data-act=help]')`); await shot('4-devices'); await click('help');
 await js(`{ const a = document.getElementById('address'); a.value = '127.0.0.1:7000'; a.dispatchEvent(new Event('input', { bubbles: true })); }`);
 await click('address');
-await until('compare', `state.transfers[0].status === 'compare' && document.querySelector('.code')`); await shot('5-compare'); await click('yes');
+await until('compare', `state.transfers[0]?.status === 'compare' && document.querySelector('.code')`); await shot('5-compare'); await click('yes');
 ok('the receiver saw success', (await receiving) === 0);
 await until('sent', `document.body.innerText.includes('وصل كل شيء كاملًا')`); await shot('6-sent');
 ok('60 MB left byte for byte', sha(readFileSync('e2e/in/big.bin')) === sha(big));

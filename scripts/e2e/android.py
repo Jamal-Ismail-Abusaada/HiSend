@@ -44,6 +44,11 @@ def ok(what, good):
     if not good: shot("failed"); raise SystemExit(1)
     passed.append(what)
 
+# A slow test machine can make Android's own screens hang. Their error windows would cover the app.
+adb("shell", "settings", "put", "global", "hide_error_dialogs", "1")
+for _ in range(30):
+    if float(adb("shell", "cat", "/proc/loadavg").split()[0]) < 4: break
+    time.sleep(3)
 adb("install", "-r", APK)
 adb("logcat", "-c")
 adb("shell", "pm", "grant", APP, "android.permission.POST_NOTIFICATIONS", check=False)
