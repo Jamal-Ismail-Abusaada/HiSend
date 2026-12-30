@@ -22,6 +22,8 @@ class App : Application() {
     var broken by mutableStateOf(false)
         private set
 
+    val place = Place()
+
     /** Whether a HiSend screen is visible. */
     var visible = false
         private set

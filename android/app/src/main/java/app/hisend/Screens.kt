@@ -60,13 +60,22 @@ import kotlinx.coroutines.withContext
 
 enum class Page { Home, What, Gallery, Text, Devices, Settings, Received }
 
+/** Where the person is in the app. Outlives the screen, so turning the phone loses nothing. */
+class Place {
+    var page by mutableStateOf(Page.Home)
+    var parcel by mutableStateOf<Parcel?>(null)
+    var watching by mutableStateOf<String?>(null)
+    var problem by mutableStateOf(false)
+}
+
 @Composable
 fun Screens(app: App, shared: Parcel?, unreadable: Boolean, sharedTaken: () -> Unit) {
     val state = app.state
-    var page by remember { mutableStateOf(Page.Home) }
-    var parcel by remember { mutableStateOf<Parcel?>(null) }
-    var watching by remember { mutableStateOf<String?>(null) }
-    var problem by remember { mutableStateOf(false) }
+    val place = app.place
+    var page by place::page
+    var parcel by place::parcel
+    var watching by place::watching
+    var problem by place::problem
 
     LaunchedEffect(shared, unreadable) {
         if (shared != null || unreadable) {
@@ -143,7 +152,9 @@ private fun Home(app: App, state: State, go: (Page) -> Unit, watch: (String) -> 
         Title(stringResource(R.string.app_name), Modifier.weight(1f))
         IconSpot(R.drawable.i_settings, stringResource(R.string.settings)) { go(Page.Settings) }
     }
-    state.transfers.filter { it.out || it.status !in setOf("pairing", "compare", "request") }.take(3).forEach { t ->
+    // What is running, and only the latest result, so that "Send" stays in reach.
+    val (over, running) = state.transfers.filter { it.out || it.status !in setOf("pairing", "compare", "request") }.partition { it.over }
+    (running.take(3) + over.take(1)).forEach { t ->
         BigRow(statusIcon(t), t.peer, headline(t), name = true, onClick = { watch(t.id) })
     }
     Column(

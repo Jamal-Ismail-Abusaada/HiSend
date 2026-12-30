@@ -71,7 +71,9 @@ const deviceIcon = (kind) => (kind === 'computer' ? 'computer' : 'phone');
 // ---- screens
 
 function home() {
-  const shown = state.transfers.filter((x) => x.out || !['pairing', 'compare', 'request'].includes(x.status)).slice(0, 3);
+  // What is running, and only the latest result, so that sending stays in reach.
+  const visible = state.transfers.filter((x) => x.out || !['pairing', 'compare', 'request'].includes(x.status));
+  const shown = [...visible.filter((x) => !over(x)).slice(0, 3), ...visible.filter(over).slice(0, 1)];
   const icons = { done: 'check', failed: 'alert', lost: 'alert', declined: 'alert', cancelled: 'alert' };
   return `<div class="bar"><img src="logo.svg" alt=""><h1>HiSend</h1><button class="spot" ${act('go', 'settings')} aria-label="${t('settings')}" title="${t('settings')}">${icon('settings')}</button></div>
 ${ui.problem ? `<p class="note">${t(ui.problem)}</p>` : ''}
