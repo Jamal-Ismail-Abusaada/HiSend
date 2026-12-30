@@ -112,7 +112,24 @@
   "ch_status": "حالة الاستقبال والنقل",
   "ch_requests": "طلبات الاستلام",
   "start_failed": "تعذر تشغيل HiSend على هذا الجهاز.",
-  "in_progress": "جارٍ النقل"
+  "in_progress": "جارٍ النقل",
+  "drop": "اسحب الملفات إلى هنا",
+  "drop_now": "اترك الملفات لإرسالها",
+  "or_choose": "أو اختر من جهازك",
+  "choose_files": "اختيار ملفات",
+  "saved_pc": "محفوظة في مجلد HiSend داخل التنزيلات",
+  "save_folder": "مكان حفظ الملفات",
+  "change": "تغيير",
+  "leave_title": "ما زال النقل مستمرًا",
+  "leave_sub": "إذا أغلقت HiSend الآن فسيتوقف.",
+  "stay": "متابعة النقل",
+  "leave": "إغلاق",
+  "n0": "لا ملفات",
+  "n1": "ملف واحد",
+  "n2": "ملفان",
+  "n_few": "%1$s ملفات",
+  "n_many": "%1$s ملفًا",
+  "n_other": "%1$s ملف"
  },
  "en": {
   "app_name": "HiSend",
@@ -227,6 +244,37 @@
   "ch_status": "Receiving and transfer status",
   "ch_requests": "Incoming requests",
   "start_failed": "HiSend could not start on this device.",
-  "in_progress": "Transferring"
+  "in_progress": "Transferring",
+  "drop": "Drag files here",
+  "drop_now": "Drop to send",
+  "or_choose": "or choose from your computer",
+  "choose_files": "Choose files",
+  "saved_pc": "Saved in the HiSend folder in Downloads",
+  "save_folder": "Where files are saved",
+  "change": "Change",
+  "leave_title": "A transfer is still running",
+  "leave_sub": "If you close HiSend now, it will stop.",
+  "stay": "Keep going",
+  "leave": "Close anyway",
+  "n0": "no files",
+  "n1": "1 file",
+  "n2": "2 files",
+  "n_few": "%1$s files",
+  "n_many": "%1$s files",
+  "n_other": "%1$s files"
+ },
+ "units": {
+  "ar": [
+   "بايت",
+   "كيلوبايت",
+   "ميجابايت",
+   "جيجابايت"
+  ],
+  "en": [
+   "bytes",
+   "KB",
+   "MB",
+   "GB"
+  ]
  }
 }
