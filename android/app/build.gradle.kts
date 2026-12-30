@@ -1,0 +1,45 @@
+plugins {
+    id("com.android.application")
+    id("org.jetbrains.kotlin.plugin.compose")
+}
+
+android {
+    namespace = "app.hisend"
+    compileSdk = 37
+
+    defaultConfig {
+        // The final app gets its own id and its owner's key, so a trial can never replace it.
+        applicationId = "app.hisend.trial"
+        minSdk = 29
+        targetSdk = 36
+        versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
+        versionName = "0.3.0"
+        ndk { abiFilters += "arm64-v8a" }
+    }
+    androidResources { localeFilters += listOf("ar", "en") }
+    buildFeatures { compose = true }
+    buildTypes {
+        release {
+            isMinifyEnabled = true
+            isShrinkResources = true
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
+            signingConfig = signingConfigs.getByName("debug")
+        }
+    }
+    // Compressed in the download. Android unpacks it once while installing.
+    packaging {
+        jniLibs.useLegacyPackaging = true
+        resources.excludes += listOf("META-INF/**", "kotlin/**", "DebugProbesKt.bin", "*.properties")
+    }
+    dependenciesInfo { includeInApk = false }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_17
+        targetCompatibility = JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation(platform("androidx.compose:compose-bom:2026.12.00"))
+    implementation("androidx.compose.foundation:foundation")
+    implementation("androidx.activity:activity-compose:1.13.1")
+}

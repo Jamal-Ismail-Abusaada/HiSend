@@ -1,0 +1,64 @@
+name: android
+on:
+  push:
+    paths: ["core/src/**", "core/Cargo.*", "android/**", ".github/workflows/android.yml"]
+  workflow_dispatch:
+concurrency:
+  group: android-${{ github.ref }}
+  cancel-in-progress: true
+permissions:
+  contents: read
+jobs:
+  apk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            core/target
+          key: android-core-${{ hashFiles('core/Cargo.*') }}
+      - uses: actions/cache@v4
+        with:
+          path: |
+            ~/.gradle/caches
+          key: gradle-${{ hashFiles('android/**/*.kts') }}
+      # A trial key, kept so that a new trial installs over the previous one. Never the release key.
+      - uses: actions/cache@v4
+        with:
+          path: ~/.android/debug.keystore
+          key: trial-key-1
+      - name: Trial key
+        run: |
+          mkdir -p ~/.android
+          test -f ~/.android/debug.keystore || keytool -genkeypair -keystore ~/.android/debug.keystore -storepass android -keypass android -alias androiddebugkey -keyalg RSA -keysize 2048 -validity 10000 -dname "CN=HiSend trial"
+      - name: Rust core
+        working-directory: core
+        run: |
+          rustup target add aarch64-linux-android
+          BIN=$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin
+          export CC_aarch64_linux_android=$BIN/aarch64-linux-android29-clang
+          export AR_aarch64_linux_android=$BIN/llvm-ar
+          export CARGO_TARGET_AARCH64_LINUX_ANDROID_LINKER=$CC_aarch64_linux_android
+          export RUSTFLAGS="-C link-arg=-Wl,-z,max-page-size=16384"
+          cargo rustc --release --lib --crate-type cdylib --target aarch64-linux-android
+          mkdir -p ../android/app/src/main/jniLibs/arm64-v8a
+          cp target/aarch64-linux-android/release/libhisend_core.so ../android/app/src/main/jniLibs/arm64-v8a/
+          ls -l ../android/app/src/main/jniLibs/arm64-v8a
+      - name: APK
+        working-directory: android
+        run: gradle --no-daemon --console=plain :app:assembleRelease
+      - name: Size limit
+        run: |
+          mkdir out && cp android/app/build/outputs/apk/release/*.apk out/HiSend-trial.apk
+          cp core/Cargo.lock out/
+          size=$(stat -c %s out/HiSend-trial.apk)
+          unzip -v out/HiSend-trial.apk | sort -k3 -n -r | head -12
+          echo "APK $size bytes" | tee -a "$GITHUB_STEP_SUMMARY"
+          test "$size" -le $((8 * 1024 * 1024))
+      - uses: actions/upload-artifact@v4
+        with: { name: HiSend-android, path: out, retention-days: 7 }

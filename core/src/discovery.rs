@@ -88,9 +88,16 @@ pub fn start(inner: Arc<Inner>) -> io::Result<()> {
     let announce = listen.try_clone()?;
     let sender = inner.clone();
     spawn("hs-announce", move || {
+        let mut round = 0u32;
         while !sender.stop.load(SeqCst) {
             sender.housekeeping();
-            if let Some(bytes) = beacon(&sender, false) {
+            // In the background we mostly just answer others. Announcing rarely saves battery.
+            round += 1;
+            let quiet = {
+                let state = sender.state.lock().unwrap();
+                !state.active && state.calls.is_empty() && round % 4 != 0
+            };
+            if let Some(bytes) = beacon(&sender, false).filter(|_| !quiet) {
                 // One packet per network, so a virtual adapter cannot swallow the only one.
                 for (_, broadcast) in interfaces() {
                     let _ = announce.send_to(&bytes, (broadcast, PORT));

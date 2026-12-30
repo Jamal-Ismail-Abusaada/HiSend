@@ -352,7 +352,14 @@ fn sender_poll(inner: &Inner, ctl: &Ctl, job: &Job, link: &mut Link, confirmed: 
         }
         while let Some(f) = link.recv(Duration::ZERO)? {
             match f.kind {
-                Kind::Done => *confirmed = f.json::<Done>()?.next.max(*confirmed),
+                Kind::Done => {
+                    *confirmed = f.json::<Done>()?.next.max(*confirmed);
+                    // The receiver hangs up right after its last confirmation. Looking any
+                    // further would find a closed connection and call this success a failure.
+                    if *confirmed >= job.items.len().max(1) {
+                        return Ok(());
+                    }
+                }
                 Kind::Ping => {}
                 Kind::Cancel => return Err(End::Stop("cancelled_by_peer")),
                 Kind::Decline => return Err(declined(&f)),

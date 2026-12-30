@@ -588,7 +588,7 @@ fn file_views(items: &[Item]) -> Vec<FileView> {
 }
 
 pub(crate) fn spawn(name: &str, run: impl FnOnce() + Send + 'static) {
-    let _ = thread::Builder::new().name(name.into()).stack_size(512 * 1024).spawn(run);
+    let _ = thread::Builder::new().name(name.into()).stack_size(1024 * 1024).spawn(run);
 }
 
 /// Everything an app can ask for. Both apps speak this, as JSON.

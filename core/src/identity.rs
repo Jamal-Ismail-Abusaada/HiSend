@@ -65,6 +65,9 @@ impl Identity {
     fn from_parts(cert: Vec<u8>, key: Vec<u8>) -> io::Result<Self> {
         let fingerprint = sha256(&[&cert]);
         let cert = CertificateDer::from(cert);
+        // Deprecated only for lacking post-quantum key exchange. The alternative provider is several
+        // times larger, and a recording of a transfer inside one's own network is not the threat here.
+        #[allow(deprecated)]
         let mut provider = ring_provider::default_provider();
         provider.cipher_suites = vec![
             ring_provider::cipher_suite::TLS13_AES_128_GCM_SHA256,
