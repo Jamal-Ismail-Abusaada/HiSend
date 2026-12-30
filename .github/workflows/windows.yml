@@ -1,7 +1,7 @@
 name: windows
 on:
   push:
-    paths: ["core/src/**", "core/Cargo.*", "windows/**", "design/app-icon.svg", ".github/workflows/windows.yml"]
+    paths: ["core/src/**", "core/examples/**", "scripts/e2e/windows.mjs", "core/Cargo.*", "windows/**", "design/app-icon.svg", ".github/workflows/windows.yml"]
   workflow_dispatch:
 concurrency:
   group: windows-${{ github.ref }}
@@ -24,6 +24,7 @@ jobs:
             ~/.cargo/registry
             windows/target
           key: windows-${{ hashFiles('windows/Cargo.*', 'core/Cargo.*') }}
+          restore-keys: windows-
       - run: npx --yes @tauri-apps/cli@2.13.1 icon ../design/app-icon.svg -o icons
       - run: npx --yes @tauri-apps/cli@2.13.1 build
       - name: Size limit
@@ -37,3 +38,11 @@ jobs:
           test "$size" -le $((6 * 1024 * 1024))
       - uses: actions/upload-artifact@v4
         with: { name: HiSend-windows, path: windows/out, retention-days: 7 }
+      - name: Try the real program
+        working-directory: .
+        run: |
+          cargo build --release --example peer --manifest-path core/Cargo.toml --target-dir windows/target/peer
+          node scripts/e2e/windows.mjs windows/target/release/hisend.exe windows/target/peer/release/examples/peer.exe shots
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: windows-screens, path: shots, retention-days: 7 }
