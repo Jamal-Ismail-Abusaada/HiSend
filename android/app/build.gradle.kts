@@ -14,7 +14,8 @@ android {
         targetSdk = 36
         versionCode = (System.getenv("GITHUB_RUN_NUMBER") ?: "1").toInt()
         versionName = "0.3.0"
-        ndk { abiFilters += "arm64-v8a" }
+        // Phones are arm64. The test emulator in CI is not.
+        ndk { abiFilters += if (project.hasProperty("emulator")) "x86_64" else "arm64-v8a" }
     }
     androidResources { localeFilters += listOf("ar", "en") }
     buildFeatures { compose = true }

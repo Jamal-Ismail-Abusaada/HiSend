@@ -1,7 +1,7 @@
 name: android
 on:
   push:
-    paths: ["core/src/**", "core/Cargo.*", "android/**", ".github/workflows/android.yml"]
+    paths: ["core/src/**", "core/examples/**", "scripts/e2e/android.py", "core/Cargo.*", "android/**", ".github/workflows/android.yml"]
   workflow_dispatch:
 concurrency:
   group: android-${{ github.ref }}
@@ -39,7 +39,7 @@ jobs:
       - name: Rust core
         working-directory: core
         run: |
-          rustup target add aarch64-linux-android
+          rustup target add aarch64-linux-android x86_64-linux-android
           BIN=$ANDROID_NDK_LATEST_HOME/toolchains/llvm/prebuilt/linux-x86_64/bin
           export CC_aarch64_linux_android=$BIN/aarch64-linux-android29-clang
           export AR_aarch64_linux_android=$BIN/llvm-ar
@@ -48,7 +48,12 @@ jobs:
           cargo rustc --release --lib --crate-type cdylib --target aarch64-linux-android
           mkdir -p ../android/app/src/main/jniLibs/arm64-v8a
           cp target/aarch64-linux-android/release/libhisend_core.so ../android/app/src/main/jniLibs/arm64-v8a/
-          ls -l ../android/app/src/main/jniLibs/arm64-v8a
+          export CC_x86_64_linux_android=$BIN/x86_64-linux-android29-clang AR_x86_64_linux_android=$BIN/llvm-ar
+          export CARGO_TARGET_X86_64_LINUX_ANDROID_LINKER=$CC_x86_64_linux_android
+          cargo rustc --release --lib --crate-type cdylib --target x86_64-linux-android
+          mkdir -p ../android/app/src/main/jniLibs/x86_64
+          cp target/x86_64-linux-android/release/libhisend_core.so ../android/app/src/main/jniLibs/x86_64/
+          ls -l ../android/app/src/main/jniLibs/*
       - name: APK
         working-directory: android
         run: gradle --no-daemon --console=plain :app:assembleRelease
@@ -62,3 +67,33 @@ jobs:
           test "$size" -le $((8 * 1024 * 1024))
       - uses: actions/upload-artifact@v4
         with: { name: HiSend-android, path: out, retention-days: 7 }
+      - name: The same app for the test emulator
+        run: |
+          (cd android && gradle --no-daemon --console=plain -Pemulator :app:assembleRelease)
+          (cd core && cargo build --release --example peer)
+          mkdir test && cp android/app/build/outputs/apk/release/*.apk test/app.apk && cp core/target/release/examples/peer test/
+      - uses: actions/upload-artifact@v4
+        with: { name: emulator, path: test, retention-days: 1 }
+
+  try-it:
+    needs: apk
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: emulator, path: test }
+      - run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
+          pip install pillow piexif && chmod +x test/peer
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 36
+          arch: x86_64
+          target: google_apis
+          profile: pixel_6
+          script: python scripts/e2e/android.py test/peer test/app.apk shots || (adb logcat -d | grep -E "hisend|AndroidRuntime|DEBUG" | tail -80; exit 1)
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with: { name: android-screens, path: shots, retention-days: 7 }
