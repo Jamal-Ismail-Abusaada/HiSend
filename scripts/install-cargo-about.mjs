@@ -9,7 +9,7 @@ if (process.arch !== 'x64' || !['win32', 'linux'].includes(process.platform)) th
 const target = process.platform === 'win32' ? 'x86_64-pc-windows-msvc' : 'x86_64-unknown-linux-musl';
 const dir = join(process.env.RUNNER_TEMP || tmpdir(), `hisend-cargo-about-${version}-${target}`);
 const archive = `cargo-about-${version}-${target}.tar.gz`;
-const exe = join(dir, process.platform === 'win32' ? 'cargo-about.exe' : 'cargo-about');
+const exe = join(dir, `cargo-about-${version}-${target}`, process.platform === 'win32' ? 'cargo-about.exe' : 'cargo-about');
 mkdirSync(dir, { recursive: true });
 if (!existsSync(exe)) {
   execFileSync('gh', ['release', 'download', version, '--repo', 'EmbarkStudios/cargo-about', '--pattern', archive, '--pattern', `${archive}.sha256`, '--dir', dir, '--clobber'], { stdio: 'inherit' });
@@ -18,4 +18,5 @@ if (!existsSync(exe)) {
   if (!/^[a-f0-9]{64}$/.test(expected) || actual !== expected) throw new Error('cargo-about checksum mismatch');
   execFileSync('tar', ['-xzf', join(dir, archive), '-C', dir]);
 }
+if (!existsSync(exe)) throw new Error('The cargo-about archive did not contain its expected executable');
 process.stdout.write(exe);

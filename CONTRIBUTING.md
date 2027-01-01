@@ -24,6 +24,18 @@ npm run build
 
 There are no npm runtime dependencies. On Windows PowerShell, use `npm.cmd` if execution policy blocks `npm.ps1`.
 
+For Windows frontend regression and automated accessibility tests:
+
+```sh
+npm ci
+# On Linux/macOS, install the pinned browser first:
+npx playwright install chromium
+npm run test:ui
+python -m unittest discover -s tests -p '*_test.py'
+```
+
+Local Windows tests use the installed Microsoft Edge browser. CI uses Playwright's pinned Chromium. The frontend tests mock the Tauri IPC boundary and do not replace native application / physical-device tests. The Python checks cover release validation and retention of dependency notices. These developer dependencies are not bundled into the apps.
+
 For shared strings, edit `design/strings.json`, run `node scripts/strings.mjs`, and commit generated Android and Windows strings together.
 
 ## Native builds
@@ -34,6 +46,26 @@ The workflows are the reference for the tested environments:
 - [Windows](.github/workflows/windows.yml): Windows, Rust, Microsoft C++ build tools, Node.js, and WebView2. Inside `windows/`, run `npx --yes @tauri-apps/cli@2.13.1 icon ../design/app-icon.svg -o icons`, then `npx --yes @tauri-apps/cli@2.13.1 build`. The debugging-port configuration under `scripts/e2e/` is for tests only.
 
 Native end-to-end tests use `core/examples/peer.rs` as the other endpoint. CI does not establish physical-device Wi-Fi discovery or Android-to-Windows interoperability.
+
+## Generate distribution notices
+
+Before redistributing a local binary, generate the same notices as CI. This requires Rust/Cargo, Node.js, Python, and the GitHub CLI signed in (or `GH_TOKEN`) to download the pinned cargo-about tool. Its published SHA-256 is checked before extraction.
+
+From the repository root, for Windows:
+
+```sh
+node scripts/rust-notices.mjs windows windows/licenses/RUST.txt
+```
+
+Also copy the root `LICENSE` to `windows/licenses/HiSend-MIT.txt`. The Tauri bundle installs these resources in its `licenses` directory.
+
+For Android, the workflow generates Rust notices, runs `:app:exportDependencyMetadata`, and passes the resolved metadata to `scripts/android-notices.py`. It copies the output and HiSend's license into the APK's `assets/licenses/` and the downloadable artifact. The exact commands are in the [Android workflow](.github/workflows/android.yml). Unrecognized or missing Android POM licenses stop generation for review. Notice files are generated and are not committed.
+
+## Publish a trial prerelease
+
+The `prerelease` workflow accepts a tag such as `v0.3.0-alpha.1` matching the app version. It only runs from `main` and requires successful `core`, `android`, `windows`, and `preview` workflows at that exact source commit. If a documentation-only commit has no corresponding build, run those workflows manually at `main` first. Packaging refuses failed, incomplete, wrong-commit, or pull-request builds.
+
+It downloads tested artifacts, packages installers with notices and build provenance, renders a silent screenshot walkthrough with transcript/captions, verifies checksums, and creates a GitHub prerelease. Android trial signing and unsigned Windows status must remain explicit. Production signing requires a separate maintainer decision and credentials; none are committed.
 
 ## Device reports
 

@@ -2,7 +2,7 @@
 
 **نقل ملفات محلي بين Android وWindows بواجهة عربية وإنجليزية.**
 
-[English](README.md) · [المساهمة](CONTRIBUTING.md) · [خطة التطوير](ROADMAP.md) · [الإبلاغ الأمني](SECURITY.md)
+[English](README.md) · [التنزيل](https://github.com/Jamal-Ismail-Abusaada/HiSend/releases) · [دليل التجربة](TESTING.md) · [المساهمة](CONTRIBUTING.md) · [الإبلاغ الأمني](SECURITY.md)
 
 إرسال مباشر بين أجهزة الشبكة نفسها، دون حساب أو وسيط سحابي. نواة مشتركة بلغة Rust، وتطبيق Android بـ Kotlin وJetpack Compose، وبرنامج Windows بـ Tauri 2. المشروع مستقل ويستخدم بروتوكوله الخاص، ولا يتصل بتطبيق LocalSend أو Quick Share أو AirDrop.
 
@@ -26,14 +26,16 @@
 
 ## التنزيل
 
-افتح تشغيلًا ناجحًا للفرع `main` من [بناء Android](https://github.com/Jamal-Ismail-Abusaada/HiSend/actions/workflows/android.yml) أو [بناء Windows](https://github.com/Jamal-Ismail-Abusaada/HiSend/actions/workflows/windows.yml)، ثم نزّل من **Artifacts** وأنت مسجل الدخول إلى GitHub:
+افتح [صفحة الإصدارات](https://github.com/Jamal-Ismail-Abusaada/HiSend/releases)، واختر أحدث نسخة تجريبية. نزّل ZIP المناسب لجهازك وفك ضغطه، ثم اقرأ `INSTALL.txt` واحتفظ بملفات الترخيص المرفقة:
 
 | الجهاز | الملف |
 | --- | --- |
-| Android 10 أو أحدث، معالج arm64 | `HiSend-android` وفيه `HiSend-trial.apk` |
-| Windows 10 أو أحدث، مع WebView2 | `HiSend-windows` وفيه `HiSend-trial-setup.exe` |
+| Android 10 أو أحدث، معالج arm64 | ZIP الخاص بـ Android، وفيه `HiSend-trial.apk` |
+| Windows 10 أو أحدث، مع WebView2 | ZIP الخاص بـ Windows، وفيه `HiSend-trial-setup.exe` |
 
-تنتهي صلاحية الملفات بعد سبعة أيام. هذه نسخ تطوير وليست إصدارات مستقرة؛ يستطيع المشرف إعادة بنائها بزر **Run workflow**. اسم حزمة Android التجريبية هو `app.hisend.trial`.
+الإصدار يضم بصمات SHA-256 ومعلومات مصدر البناء وفيديو صامتاً من صور تشغيل التطبيقين في CI. الفيديو ليس تصويراً لجهازين فعليين. راجع [دليل التجربة](TESTING.md) لإنشاء ملفات اصطناعية وفحص تطابقها بعد النقل.
+
+تظل لقطات التطوير متاحة أيضاً من Actions، وتتطلب تسجيل الدخول إلى GitHub وتنتهي بعد سبعة أيام. اسم حزمة Android التجريبية هو `app.hisend.trial`.
 
 ## التطوير والمساهمة
 

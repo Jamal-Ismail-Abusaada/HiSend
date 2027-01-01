@@ -2,7 +2,7 @@
 
 **Local file sharing for Android and Windows, with Arabic and English interfaces.**
 
-[العربية](README.ar.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md) · [Security](SECURITY.md)
+[العربية](README.ar.md) · [Try a build](https://github.com/Jamal-Ismail-Abusaada/HiSend/releases) · [Testing guide](TESTING.md) · [Contributing](CONTRIBUTING.md) · [Roadmap](ROADMAP.md)
 
 [![Core](https://github.com/Jamal-Ismail-Abusaada/HiSend/actions/workflows/core.yml/badge.svg)](https://github.com/Jamal-Ismail-Abusaada/HiSend/actions/workflows/core.yml)
 [![Android](https://github.com/Jamal-Ismail-Abusaada/HiSend/actions/workflows/android.yml/badge.svg)](https://github.com/Jamal-Ismail-Abusaada/HiSend/actions/workflows/android.yml)
@@ -31,16 +31,18 @@ Known gaps include resume after restarting the app, OS-protected identity storag
 
 ## Try a trial build
 
-1. Open the [Android workflow](https://github.com/Jamal-Ismail-Abusaada/HiSend/actions/workflows/android.yml) or [Windows workflow](https://github.com/Jamal-Ismail-Abusaada/HiSend/actions/workflows/windows.yml).
-2. Select a successful run for `main` and download its artifact while signed into GitHub.
-3. Extract `HiSend-android` for `HiSend-trial.apk`, or `HiSend-windows` for `HiSend-trial-setup.exe`.
+1. Open [Releases](https://github.com/Jamal-Ismail-Abusaada/HiSend/releases) and choose the latest experimental prerelease.
+2. Download the Android arm64 or Windows x64 ZIP. Extract it and read `INSTALL.txt`.
+3. Keep the accompanying license notices. Follow the [device-testing guide](TESTING.md) and report the release tag with your result.
+
+Each release includes SHA-256 checksums, build provenance, and a silent walkthrough made from actual native-app CI screenshots. The walkthrough is not physical-device footage. For development snapshots, the Android and Windows Actions workflows also upload artifacts; these require signing into GitHub and expire after seven days.
 
 | Platform | Trial target |
 | --- | --- |
 | Android | Android 10+, arm64 |
 | Windows | Windows 10+, WebView2 runtime |
 
-Artifacts expire after seven days. They are development snapshots, not stable releases. Maintainers can rebuild them with **Run workflow**. Trial Android builds use the separate package ID `app.hisend.trial`.
+These are trial builds, not stable releases. Trial Android builds use the separate package ID `app.hisend.trial`.
 
 ## Develop and test
 
@@ -53,6 +55,8 @@ cargo test --locked --manifest-path core/Cargo.toml --no-fail-fast
 ```
 
 Native build requirements are in [CONTRIBUTING.md](CONTRIBUTING.md). GitHub Actions also builds and tests both apps.
+
+The Windows frontend has browser regression tests and automated accessibility checks in both languages. Run them with `npm ci` and `npm run test:ui` (see [setup](CONTRIBUTING.md)). These use a mocked IPC boundary; they are separate from native transfer integration tests.
 
 The older browser prototype remains available for UI experiments. With Node.js 24+, no npm installation is needed:
 
