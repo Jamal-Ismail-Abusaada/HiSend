@@ -1,9 +1,9 @@
 name: android
 on:
   push:
-    paths: ["core/src/**", "core/examples/**", "scripts/e2e/android.py", "core/Cargo.*", "android/**", ".github/workflows/android.yml"]
+    paths: ["core/src/**", "core/examples/**", "scripts/e2e/android.py", "scripts/*notices*", "scripts/install-cargo-about.mjs", "licenses/**", "core/Cargo.*", "android/**", ".github/workflows/android.yml"]
   pull_request:
-    paths: ["core/src/**", "core/examples/**", "scripts/e2e/android.py", "core/Cargo.*", "android/**", ".github/workflows/android.yml"]
+    paths: ["core/src/**", "core/examples/**", "scripts/e2e/android.py", "scripts/*notices*", "scripts/install-cargo-about.mjs", "licenses/**", "core/Cargo.*", "android/**", ".github/workflows/android.yml"]
   workflow_dispatch:
 concurrency:
   group: android-${{ github.ref }}
@@ -57,12 +57,22 @@ jobs:
           mkdir -p ../android/app/src/main/jniLibs/x86_64
           cp target/x86_64-linux-android/release/libhisend_core.so ../android/app/src/main/jniLibs/x86_64/
           ls -l ../android/app/src/main/jniLibs/*
+      - name: Dependency notices
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/rust-notices.mjs android out/licenses/RUST.txt
+          (cd android && gradle --no-daemon --console=plain :app:exportDependencyMetadata)
+          python scripts/android-notices.py android/app/build/dependency-notices/metadata.json out/licenses/ANDROID.txt
+          cp LICENSE out/licenses/HiSend-MIT.txt
+          mkdir -p android/app/src/main/assets/licenses
+          cp out/licenses/* android/app/src/main/assets/licenses/
       - name: APK
         working-directory: android
         run: gradle --no-daemon --console=plain :app:assembleRelease
       - name: Size limit
         run: |
-          mkdir out && cp android/app/build/outputs/apk/release/*.apk out/HiSend-trial.apk
+          mkdir -p out && cp android/app/build/outputs/apk/release/*.apk out/HiSend-trial.apk
           cp core/Cargo.lock out/
           size=$(stat -c %s out/HiSend-trial.apk)
           unzip -v out/HiSend-trial.apk | sort -k3 -n -r | head -12

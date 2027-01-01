@@ -44,3 +44,22 @@ dependencies {
     implementation("androidx.compose.foundation:foundation")
     implementation("androidx.activity:activity-compose:1.13.1")
 }
+
+// Export the exact resolved runtime artifacts and POMs for the distribution's
+// notice bundle. This is a developer task; it does not add an app dependency.
+tasks.register("exportDependencyMetadata") {
+    doLast {
+        val artifacts = configurations.getByName("releaseRuntimeClasspath").resolvedConfiguration.resolvedArtifacts
+        val rows = artifacts.sortedBy { it.moduleVersion.id.toString() }.map { artifact ->
+            val id = artifact.moduleVersion.id
+            val pom = configurations.detachedConfiguration(
+                dependencies.create("${id.group}:${id.name}:${id.version}@pom")
+            ).apply { isTransitive = false }.singleFile
+            mapOf("id" to id.toString(), "artifact" to artifact.file.absolutePath, "pom" to pom.absolutePath)
+        }
+        val destination = layout.buildDirectory.file("dependency-notices/metadata.json").get().asFile
+        destination.parentFile.mkdirs()
+        destination.writeText(groovy.json.JsonOutput.prettyPrint(groovy.json.JsonOutput.toJson(rows)))
+        println("Exported ${rows.size} runtime artifacts to $destination")
+    }
+}

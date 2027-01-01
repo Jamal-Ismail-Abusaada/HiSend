@@ -1,9 +1,9 @@
 name: windows
 on:
   push:
-    paths: ["core/src/**", "core/examples/**", "scripts/e2e/windows.*", "core/Cargo.*", "windows/**", "design/app-icon.svg", ".github/workflows/windows.yml"]
+    paths: ["core/src/**", "core/examples/**", "scripts/e2e/windows.*", "scripts/*notices*", "scripts/install-cargo-about.mjs", "licenses/**", "core/Cargo.*", "windows/**", "design/app-icon.svg", ".github/workflows/windows.yml"]
   pull_request:
-    paths: ["core/src/**", "core/examples/**", "scripts/e2e/windows.*", "core/Cargo.*", "windows/**", "design/app-icon.svg", ".github/workflows/windows.yml"]
+    paths: ["core/src/**", "core/examples/**", "scripts/e2e/windows.*", "scripts/*notices*", "scripts/install-cargo-about.mjs", "licenses/**", "core/Cargo.*", "windows/**", "design/app-icon.svg", ".github/workflows/windows.yml"]
   workflow_dispatch:
 concurrency:
   group: windows-${{ github.ref }}
@@ -28,12 +28,20 @@ jobs:
           key: windows-${{ hashFiles('windows/Cargo.*', 'core/Cargo.*') }}
           restore-keys: windows-
       - run: npx --yes @tauri-apps/cli@2.13.1 icon ../design/app-icon.svg -o icons
+      - name: Dependency notices
+        working-directory: .
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          node scripts/rust-notices.mjs windows windows/licenses/RUST.txt
+          cp LICENSE windows/licenses/HiSend-MIT.txt
       - run: npx --yes @tauri-apps/cli@2.13.1 build
       - name: Size limit
         run: |
           mkdir out
           cp target/release/bundle/nsis/*.exe out/HiSend-trial-setup.exe
           cp Cargo.lock out/
+          cp -r licenses out/
           echo "program $(stat -c %s target/release/hisend.exe) bytes"
           size=$(stat -c %s out/HiSend-trial-setup.exe)
           echo "Installer $size bytes" | tee -a "$GITHUB_STEP_SUMMARY"

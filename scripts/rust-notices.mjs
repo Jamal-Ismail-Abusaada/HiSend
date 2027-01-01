@@ -1,0 +1,10 @@
+import { execFileSync } from 'node:child_process';
+import { mkdirSync } from 'node:fs';
+import { dirname, resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const [platform, output] = process.argv.slice(2);
+if (!['android', 'windows'].includes(platform) || !output) throw new Error('Usage: node scripts/rust-notices.mjs android|windows OUTPUT.txt');
+const tool = execFileSync(process.execPath, [fileURLToPath(new URL('install-cargo-about.mjs', import.meta.url))], { encoding: 'utf8' }).trim();
+const dest = resolve(output);
+mkdirSync(dirname(dest), { recursive: true });
+execFileSync(tool, ['generate', '--locked', '--fail', '--manifest-path', resolve(platform === 'windows' ? 'windows/Cargo.toml' : 'core/Cargo.toml'), '--config', resolve(`licenses/about-${platform}.toml`), '--output-file', dest, resolve('licenses/notices.hbs')], { stdio: 'inherit' });

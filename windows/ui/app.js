@@ -76,7 +76,6 @@ function home() {
   const shown = [...visible.filter((x) => !over(x)).slice(0, 3), ...visible.filter(over).slice(0, 1)];
   const icons = { done: 'check', failed: 'alert', lost: 'alert', declined: 'alert', cancelled: 'alert' };
   return `<div class="bar"><img src="logo.svg" alt=""><h1>HiSend</h1><button class="spot" ${act('go', 'settings')} aria-label="${t('settings')}" title="${t('settings')}">${icon('settings')}</button></div>
-${ui.problem ? `<p class="note">${t(ui.problem)}</p>` : ''}
 ${shown.map((x) => row(icons[x.status] || (x.out ? 'send' : 'receive'), name(x.peer), headline(x), 'watch', x.id)).join('')}
 <section class="start">${icon('send')}<strong>${t('drop')}</strong><span class="muted">${t('or_choose')}</span>
 ${button(t('choose_files'), 'choose')}<div class="links"><button class="link" ${act('chooseFolder')}>${t('folder')}</button><button class="link" ${act('go', 'text')}>${t('text')}</button></div></section>
@@ -93,7 +92,7 @@ function devices() {
   return `${back(t('to_whom'), 'home')}
 ${near.map((p) => row(deviceIcon(p.kind), name(p.name), t(kinds[p.trust] || 'stranger'), 'send', p.id)).join('')}
 <div class="mid"><p><b>${t('searching')}</b></p><p class="muted">${t('search_hint')}</p></div>
-${ui.help ? `<div class="card stack"><p>${t('help_wifi')}</p><p>${t('help_address')}</p><input id="address" dir="ltr" autocomplete="off" aria-label="${t('address')}" placeholder="192.168.1.5" value="${esc(ui.address)}">${ui.problem ? `<p class="note">${t(ui.problem)}</p>` : ''}${button(t('connect'), 'address')}</div>` : button(t('not_seen'), 'help', { tone: 'quiet' })}`;
+${ui.help ? `<div class="card stack"><p>${t('help_wifi')}</p><p>${t('help_address')}</p><input id="address" dir="ltr" autocomplete="off" aria-label="${t('address')}" placeholder="192.168.1.5" value="${esc(ui.address)}">${button(t('connect'), 'address')}</div>` : button(t('not_seen'), 'help', { tone: 'quiet' })}`;
 }
 
 function request(x) {
@@ -153,23 +152,36 @@ const leaving = () => page(`${sign('alert', 'large')}<h1>${t('leave_title')}</h1
 // ---- drawing
 
 let drawn = '';
+let drawnScreen = '';
 function draw() {
   document.documentElement.lang = lang;
   document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
   const asking = state.transfers.find((x) => !x.out && ['compare', 'request'].includes(x.status));
   const watched = state.transfers.find((x) => x.id === ui.watch);
-  const html = ui.leaving ? leaving() : asking ? request(asking) : watched ? watch(watched)
+  const screen = ui.leaving ? 'leaving' : asking ? `request:${asking.id}:${asking.status}` : watched ? `watch:${watched.id}:${watched.status}` : ui.page;
+  const body = ui.leaving ? leaving() : asking ? request(asking) : watched ? watch(watched)
     : { home, text: textPage, devices, settings, received }[ui.page]();
+  const html = (ui.problem ? `<p class="note" role="alert">${t(ui.problem)}</p>` : '') + body;
   // The page is rebuilt only when it really looks different. Progress changes numbers in place.
   if (html !== drawn) {
     const focus = document.activeElement;
     const again = focus?.id ? `#${focus.id}` : focus?.dataset?.act ? `[data-act="${focus.dataset.act}"]${focus.dataset.value ? `[data-value="${CSS.escape(focus.dataset.value)}"]` : ''}` : null;
-    const caret = focus?.selectionStart;
+    const selection = focus?.selectionStart == null ? null : [focus.selectionStart, focus.selectionEnd, focus.selectionDirection];
+    const scroll = [focus?.scrollTop, focus?.scrollLeft];
     drawn = html;
     $('view').innerHTML = html;
     const next = again && document.querySelector(again);
-    if (next) { next.focus(); if (caret != null && next.setSelectionRange) next.setSelectionRange(caret, caret); }
-    const title = document.querySelector('.page h1');
+    const title = document.querySelector('main h1');
+    if (screen !== drawnScreen && title) {
+      title.tabIndex = -1;
+      title.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    } else if (next) {
+      next.focus({ preventScroll: true });
+      if (selection && next.setSelectionRange) next.setSelectionRange(...selection);
+      [next.scrollTop, next.scrollLeft] = scroll;
+    }
+    drawnScreen = screen;
     if (title && $('say').textContent !== title.textContent) $('say').textContent = title.textContent;
   }
   if (watched && !asking) live(watched);
@@ -187,7 +199,11 @@ function live(x) {
 
 // ---- actions
 
-const run = async (cmd, values = {}) => JSON.parse(await invoke('command', { json: JSON.stringify({ cmd, ...values }) }));
+const run = async (cmd, values = {}) => {
+  const reply = JSON.parse(await invoke('command', { json: JSON.stringify({ cmd, ...values }) }));
+  if (reply.error) ui.problem = REASONS[reply.error] || 'e_other';
+  return reply;
+};
 const find = (id) => state.transfers.find((x) => x.id === id);
 
 function parcel(items) {
@@ -241,21 +257,27 @@ const actions = {
   leave: () => invoke('quit'),
 };
 
+async function perform(action, value) {
+  ui.problem = '';
+  try { await actions[action](value); }
+  catch { ui.problem = 'e_other'; }
+  draw();
+}
+
 document.addEventListener('click', async (event) => {
   const target = event.target.closest('[data-act]');
   if (!target) return;
   const { act: action, value } = target.dataset;
-  await actions[action](value);
-  draw();
-  if (action === 'go') document.querySelector('main button')?.focus({ focusVisible: false });
+  await perform(action, value);
 });
 document.addEventListener('input', (event) => {
   if (event.target.id in ui) ui[event.target.id] = event.target.value;
 });
 document.addEventListener('keydown', (event) => {
-  if (event.key === 'Enter' && event.target.id === 'address') actions.address().then(draw);
-  if (event.key === 'Enter' && event.target.id === 'name') actions.saveName().then(draw);
-  if (event.key === 'Escape') { if (ui.watch) ui.watch = null; else actions.go('home'); draw(); }
+  if (event.isComposing) return;
+  if (event.key === 'Enter' && event.target.id === 'address') perform('address');
+  if (event.key === 'Enter' && event.target.id === 'name') perform('saveName');
+  if (event.key === 'Escape') { if (ui.leaving) ui.leaving = false; else if (ui.watch) ui.watch = null; else actions.go('home'); draw(); }
 });
 document.addEventListener('contextmenu', (event) => { if (!event.target.closest('input,textarea,.got')) event.preventDefault(); });
 

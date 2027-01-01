@@ -20,3 +20,7 @@ android/local.properties
 windows/gen/
 downloads/
 windows/icons/
+licenses/generated/
+windows/licenses/*.txt
+!windows/licenses/README.txt
+android/app/src/main/assets/licenses/

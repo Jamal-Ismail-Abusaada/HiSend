@@ -309,7 +309,7 @@ fn many_small_files() {
     phone.status("done");
     let done = pc.status("done");
     assert_eq!(done["done_files"], 1500);
-    for i in [0, 749, 1499] {
+    for i in 0..1500 {
         assert_eq!(fs::read_to_string(pc.inbox(&format!("many/{i}.txt"))).unwrap(), format!("file {i}"));
     }
 }

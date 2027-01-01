@@ -1,0 +1,16 @@
+HiSend — third-party Rust dependency licenses
+Generated from the checked-in Cargo.lock with cargo-about 0.9.3.
+License choices apply to dependencies, not to the HiSend project's MIT license.
+Build dependencies may be included conservatively.
+
+{{#each licenses}}
+================================================================================
+{{name}} ({{id}})
+Used by:
+{{#each used_by}}
+  {{crate.name}} {{crate.version}} — {{crate.repository}}
+{{/each}}
+
+{{{text}}}
+
+{{/each}}
