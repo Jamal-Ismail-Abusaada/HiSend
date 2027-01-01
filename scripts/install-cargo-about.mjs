@@ -16,7 +16,9 @@ if (!existsSync(exe)) {
   const expected = readFileSync(join(dir, `${archive}.sha256`), 'utf8').trim().split(/\s+/)[0];
   const actual = createHash('sha256').update(readFileSync(join(dir, archive))).digest('hex');
   if (!/^[a-f0-9]{64}$/.test(expected) || actual !== expected) throw new Error('cargo-about checksum mismatch');
-  execFileSync('tar', ['-xzf', join(dir, archive), '-C', dir]);
+  // A Windows drive prefix is a remote-host separator to GNU tar in Git Bash.
+  // A relative archive path works with both GNU tar and Windows' BSD tar.
+  execFileSync('tar', ['-xzf', archive], { cwd: dir });
 }
 if (!existsSync(exe)) throw new Error('The cargo-about archive did not contain its expected executable');
 process.stdout.write(exe);
