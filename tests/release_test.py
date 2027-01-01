@@ -69,6 +69,22 @@ class ReleaseTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "Review the license"):
                 notices.generate(metadata, root / "notices.txt")
 
+    def test_inherited_maven_license_is_retained(self):
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            artifact = root / "library.jar"
+            with zipfile.ZipFile(artifact, "w"):
+                pass
+            child = root / "child.pom"
+            child.write_text('<project xmlns="http://maven.apache.org/POM/4.0.0"/>')
+            parent = root / "parent.pom"
+            parent.write_text('<project xmlns="http://maven.apache.org/POM/4.0.0"><licenses><license><name>Apache License 2.0</name></license></licenses></project>')
+            metadata = root / "metadata.json"
+            metadata.write_text(json.dumps([{"id": "example:child:1.0", "artifact": str(artifact), "pom": str(child), "poms": [str(child), str(parent)]}]))
+            output = root / "notices.txt"
+            notices.generate(metadata, output)
+            self.assertIn("Apache License 2.0", output.read_text(encoding="utf-8"))
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -49,13 +49,37 @@ dependencies {
 // notice bundle. This is a developer task; it does not add an app dependency.
 tasks.register("exportDependencyMetadata") {
     doLast {
+        fun resolvePom(coordinate: String) = configurations.detachedConfiguration(
+            dependencies.create("$coordinate@pom")
+        ).apply { isTransitive = false }.singleFile
+
+        fun licensePoms(first: java.io.File): List<String> {
+            val poms = mutableListOf<String>()
+            var current = first
+            while (true) {
+                check(poms.size < 10 && current.absolutePath !in poms) { "Cyclic or overly deep POM inheritance" }
+                poms.add(current.absolutePath)
+                val factory = javax.xml.parsers.DocumentBuilderFactory.newInstance()
+                factory.isNamespaceAware = true
+                factory.setFeature("http://apache.org/xml/features/disallow-doctype-decl", true)
+                val document = factory.newDocumentBuilder().parse(current)
+                if (document.getElementsByTagNameNS("*", "licenses").length > 0) break
+                val nodes = document.documentElement.childNodes
+                val parent = (0 until nodes.length).map { nodes.item(it) }
+                    .filterIsInstance<org.w3c.dom.Element>().firstOrNull { it.localName == "parent" } ?: break
+                fun field(name: String) = parent.getElementsByTagNameNS("*", name).item(0)?.textContent?.trim().orEmpty()
+                val coordinate = listOf(field("groupId"), field("artifactId"), field("version"))
+                check(coordinate.all { it.isNotEmpty() && !it.contains('$') }) { "Unresolved POM parent: $coordinate" }
+                current = resolvePom(coordinate.joinToString(":"))
+            }
+            return poms
+        }
+
         val artifacts = configurations.getByName("releaseRuntimeClasspath").resolvedConfiguration.resolvedArtifacts
         val rows = artifacts.sortedBy { it.moduleVersion.id.toString() }.map { artifact ->
             val id = artifact.moduleVersion.id
-            val pom = configurations.detachedConfiguration(
-                dependencies.create("${id.group}:${id.name}:${id.version}@pom")
-            ).apply { isTransitive = false }.singleFile
-            mapOf("id" to id.toString(), "artifact" to artifact.file.absolutePath, "pom" to pom.absolutePath)
+            val pom = resolvePom("${id.group}:${id.name}:${id.version}")
+            mapOf("id" to id.toString(), "artifact" to artifact.file.absolutePath, "pom" to pom.absolutePath, "poms" to licensePoms(pom))
         }
         val destination = layout.buildDirectory.file("dependency-notices/metadata.json").get().asFile
         destination.parentFile.mkdirs()

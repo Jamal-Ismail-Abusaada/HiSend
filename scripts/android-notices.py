@@ -32,8 +32,12 @@ def generate(metadata, destination):
     inventory = []
     ns = {"m": "http://maven.apache.org/POM/4.0.0"}
     for row in rows:
-        pom = ET.parse(row["pom"]).getroot()
-        licenses = [{"name": item.findtext("m:name", namespaces=ns), "url": item.findtext("m:url", namespaces=ns)} for item in pom.findall("m:licenses/m:license", ns)]
+        licenses = []
+        for filename in row.get("poms", [row["pom"]]):
+            pom = ET.parse(filename).getroot()
+            licenses = [{"name": item.findtext("m:name", namespaces=ns), "url": item.findtext("m:url", namespaces=ns)} for item in pom.findall("m:licenses/m:license", ns)]
+            if licenses:
+                break
         if not licenses or not all("apache" in ((item["name"] or "") + (item["url"] or "")).lower() and "2.0" in ((item["name"] or "") + (item["url"] or "")) for item in licenses):
             raise ValueError(f"Review the license for {row['id']}: {licenses}")
         inventory.append({"id": row["id"], "licenses": licenses})
