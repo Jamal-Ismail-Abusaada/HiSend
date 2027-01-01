@@ -16,13 +16,28 @@ const start = () => spawn(exe, { stdio: 'inherit' });
 const app = start();
 app.on('exit', (code) => console.log(`INFO the program left with code ${code}`));
 let target;
-for (let i = 0; i < 60 && !target; i++) { await sleep(500); target = await fetch('http://127.0.0.1:9333/json').then((r) => r.json()).then((l) => l.find((x) => x.type === 'page')).catch(() => null); }
+const probes = new Map();
+const deadline = Date.now() + 60_000;
+while (!target && Date.now() < deadline) {
+  for (const host of ['127.0.0.1', '[::1]']) {
+    try {
+      const response = await fetch(`http://${host}:9333/json/list`, { signal: AbortSignal.timeout(1000) });
+      const list = await response.json();
+      probes.set(host, { status: response.status, types: Array.isArray(list) ? list.map((x) => x.type) : [] });
+      target = Array.isArray(list) && list.find((x) => x.type === 'page' && x.webSocketDebuggerUrl);
+      if (target) break;
+    } catch (error) { probes.set(host, { error: error.cause?.code || error.name }); }
+  }
+  if (!target) await sleep(500);
+}
 if (!target) {
+  console.log('INFO WebView2 debugging probes', Object.fromEntries(probes));
+  execFileSync('powershell', ['-NoProfile', '-Command', `Get-NetTCPConnection -LocalPort 9333 -ErrorAction SilentlyContinue | Select-Object LocalAddress,State; Get-CimInstance Win32_Process -Filter "name='msedgewebview2.exe'" | ForEach-Object { [regex]::Matches($_.CommandLine, '--remote-debugging[^ ]*') | ForEach-Object Value }`], { stdio: 'inherit' });
   // The page cannot be asked, so photograph the whole screen.
   const file = join(shots, 'desktop.png');
   execFileSync('powershell', ['-c', `Add-Type -AssemblyName System.Windows.Forms,System.Drawing; $b=[System.Windows.Forms.Screen]::PrimaryScreen.Bounds; $i=New-Object System.Drawing.Bitmap $b.Width,$b.Height; [System.Drawing.Graphics]::FromImage($i).CopyFromScreen(0,0,0,0,$i.Size); $i.Save('${file}'); Get-Process hisend,msedgewebview2 -ErrorAction SilentlyContinue | Format-Table Id,ProcessName,MainWindowTitle`], { stdio: 'inherit' });
 }
-ok('the window opens', target);
+ok('the real app exposes its test-only UI control endpoint', target);
 const ws = new WebSocket(target.webSocketDebuggerUrl);
 await new Promise((r) => { ws.onopen = r; });
 let id = 0; const waiting = new Map();
