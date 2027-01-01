@@ -15,8 +15,9 @@ These are intended tasks, not a release schedule. The [native app status](docs/0
 - [ ] Store device identity using platform-protected storage.
 - [ ] Restore resumable transfers after restarting the app.
 - [ ] Add a Windows tray icon and make background reception explicit.
-- [ ] Inventory dependency licenses and ship required notices with binary distributions.
-- [ ] Establish production signing, versioned prereleases, checksums, and clear installation instructions.
+- [x] Generate dependency license inventories and ship original notices with trial distributions.
+- [x] Publish versioned trial prereleases with checksums, build provenance, and installation/testing instructions.
+- [ ] Establish production signing for Android and Windows.
 
 ## Later, after validation
 
