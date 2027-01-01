@@ -3,7 +3,9 @@
   "version": "0.2.0",
   "private": true,
   "type": "module",
-  "description": "HiSend experimental local app with opt-in HTTPS browser connections. Native apps are not yet implemented.",
+  "description": "Legacy browser prototype for HiSend, an experimental Android and Windows local file-sharing app.",
+  "license": "MIT",
+  "repository": { "type": "git", "url": "https://github.com/Jamal-Ismail-Abusaada/HiSend.git" },
   "engines": { "node": ">=24" },
   "scripts": {
     "start": "node server/index.mjs",

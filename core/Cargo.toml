@@ -4,6 +4,8 @@ version = "0.3.0"
 edition = "2021"
 rust-version = "1.85"
 publish = false
+license = "MIT"
+repository = "https://github.com/Jamal-Ismail-Abusaada/HiSend"
 description = "HiSend transfer engine: discovery, encrypted sessions, pairing, resume and safe storage."
 
 [lib]

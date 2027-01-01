@@ -3,6 +3,8 @@ name = "hisend"
 version = "0.3.0"
 edition = "2021"
 publish = false
+license = "MIT"
+repository = "https://github.com/Jamal-Ismail-Abusaada/HiSend"
 
 [build-dependencies]
 tauri-build = { version = "2", features = [] }

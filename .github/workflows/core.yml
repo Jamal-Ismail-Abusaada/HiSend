@@ -2,6 +2,8 @@ name: core
 on:
   push:
     paths: ["core/**", ".github/workflows/core.yml"]
+  pull_request:
+    paths: ["core/**", ".github/workflows/core.yml"]
   workflow_dispatch:
 concurrency:
   group: core-${{ github.ref }}
@@ -28,4 +30,4 @@ jobs:
             core/target
           key: core-${{ matrix.os }}-${{ hashFiles('core/Cargo.toml') }}
           restore-keys: core-${{ matrix.os }}-
-      - run: cargo test --no-fail-fast
+      - run: cargo test --locked --no-fail-fast

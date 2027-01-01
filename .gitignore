@@ -8,6 +8,8 @@ output/
 *.p12
 *.jks
 .env
+.env.*
+!.env.example
 *.keystore
 __pycache__/
 target/

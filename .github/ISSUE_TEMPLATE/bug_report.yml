@@ -1,0 +1,38 @@
+name: Bug report / بلاغ مشكلة
+description: Report a reproducible problem in Arabic or English.
+body:
+  - type: markdown
+    attributes:
+      value: "For vulnerabilities, use Security > Report a vulnerability. Remove personal files, keys, pairing codes, and identifying logs."
+  - type: input
+    id: build
+    attributes:
+      label: Build / النسخة
+      description: Commit SHA or GitHub Actions run URL.
+    validations:
+      required: true
+  - type: textarea
+    id: environment
+    attributes:
+      label: Devices and network / الأجهزة والشبكة
+      description: OS versions, phone model, direction, network arrangement, and physical or emulated devices.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / خطوات التكرار
+      description: Use synthetic files and include file count and approximate size.
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: Expected and actual behavior / المتوقع والفعلي
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: Sanitized evidence / أدلة دون معلومات شخصية
+      description: Optional screenshots or logs with private information removed.

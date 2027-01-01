@@ -11,7 +11,7 @@
 المتطلب الوحيد للتشغيل: **Node.js 24 أو أحدث**. لا توجد تبعيات تشغيل لتنزيلها، ولا حاجة إلى `npm install`.
 
 ```powershell
-cd C:\Users\DELL\Desktop\localsendapp
+cd HiSend
 npm.cmd start
 ```
 
@@ -88,4 +88,4 @@ npx.cmd --yes --package @playwright/cli playwright-cli -s=hisend run-code --file
 | `design/prototype/` | النموذج السابق كمرجع تاريخي |
 | `bench/` | قياسات سابقة؛ ليست قياسات إصدار التطبيق الحالي |
 
-ابدأ من [حالة الربط الحالية](06-encrypted-network-preview.md)، وراجع [مراجعة العمل الأصلي](05-review-and-current-status.md). لم يُنشأ مستودع GitHub ولم يُرفع كود أو ملفات مستخدم إلى خدمة خارجية.
+ابدأ من [حالة الربط في هذه التجربة](06-encrypted-network-preview.md)، وراجع [مراجعة العمل الأصلي](05-review-and-current-status.md). هذه وثيقة تاريخية لتجربة المتصفح؛ للحالة الحالية راجع [الصفحة الرئيسية](../README.ar.md).
